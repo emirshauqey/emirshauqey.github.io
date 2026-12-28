@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Emir Shauqey portfolio</title>
+<meta name="description" content="Emir Shauqey finds where customers get stuck, then designs the fix. Case studies in product and UI/UX design from Tao Bin Malaysia: website, payment and machine screens.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Plex Cond";src:url(plexc.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(plex.woff2)}
+/* change a colour here and it changes everywhere */
+:root{color-scheme:light;--base:#FFFEF6;--line:#E6E6DF;--ink:#22221E;--quiet:#66645A;--link:#0A6C8F;--move:.55s cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 Plex,system-ui,sans-serif;overflow-x:clip}
+@font-face{font-family:Klee;src:url(klee.woff2);font-weight:600}
+/* ONE arrow style for the whole site: a 2px line and a solid 10px head.
+   Every arrow uses one of these, so a change here changes them all. */
+:root{
+  --tip-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M0 0l10 5-10 5z' fill='%2322221E'/%3E%3C/svg%3E");
+  --tip-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M10 0L0 5l10 5z' fill='%2322221E'/%3E%3C/svg%3E");
+  --tip-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M0 0h10L5 10z' fill='%2322221E'/%3E%3C/svg%3E");
+  --tip-u:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M0 10h10L5 0z' fill='%2322221E'/%3E%3C/svg%3E");
+  --bar-x:linear-gradient(#0000 4px,#22221E 4px 6px,#0000 6px);     /* the line, running sideways */
+  --bar-y:linear-gradient(90deg,#0000 4px,#22221E 4px 6px,#0000 6px); /* the line, running down */
+  --arrow-right:var(--tip-r) right center/10px 10px no-repeat content-box,var(--bar-x) left center/calc(100% - 9px) 10px no-repeat content-box;
+  --arrow-left:var(--tip-l) left center/10px 10px no-repeat content-box,var(--bar-x) right center/calc(100% - 9px) 10px no-repeat content-box;
+  --arrow-down:var(--tip-d) center bottom/10px 10px no-repeat content-box,var(--bar-y) center top/10px calc(100% - 9px) no-repeat content-box;
+}
+/* arrowheads beside links: head only, no line, in the link's own colour */
+.arw{display:inline-block;width:10px;height:10px;background:currentColor;mask:var(--tip-r) center/10px 10px no-repeat}
+.arw.back{mask:var(--tip-l) center/10px 10px no-repeat;margin-right:8px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== HEADER: one for every page, stays at the top while scrolling ===== */
+:root{--head:56px}
+.head{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+.head.moved{box-shadow:0 -10px 14px 14px color-mix(in srgb,var(--link) 15%,transparent)} /* soft shadow once scrolled: link blue at 15%. Made wider than the screen so it stays even at the edges */
+.head .in{max-width:1180px;height:var(--head);margin:0 auto;padding:0 24px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.head a,.head button{padding:10px 0;color:var(--link);font:16px/1.4 Plex,system-ui,sans-serif;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.head .name{justify-self:start;font:700 21px/1.2 "Plex Cond","Arial Narrow",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.head .name:hover{color:var(--link)}
+.head nav{justify-self:end;display:flex;gap:22px;white-space:nowrap}
+.head button{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.3;border:0;background:none;cursor:pointer;white-space:nowrap;
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.head .tip{width:18px;height:6px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)} /* slim arrowhead */
+.head.down button{opacity:1;visibility:visible;transform:none}
+.head :focus-visible{outline:3px solid var(--link);outline-offset:3px}
+@media(max-width:480px){
+  .head .name{font-size:18px}
+  .head nav{gap:16px}
+}
+@media(max-width:374px){             /* very small phones: "Back to top" becomes "Top" */
+  .head .far{display:none}
+  .head .short{text-transform:capitalize}
+}
+
+/* ===== HOME PAGE ===== */
+.home {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 24px 0;
+}
+.home h1, .home h2 {
+  font-family: "Plex Cond", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  margin: 0;
+}
+.home h1 {
+  font-size: clamp(34px, 5.4vw, 60px);
+  line-height: 1.04;
+}
+.home h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin-top: 12px;
+}
+.home p {
+  margin: 0;
+  color: var(--quiet);
+}
+.home .intro {
+  max-width: 62ch;
+  margin: 14px 0 30px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home *, .home *::before, .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .home h1 br {
+    display: none;
+  }
+  .home h1 {
+    text-wrap: balance;
+  }
+}
+.home .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 26px 24px;
+}
+.home .card.lead {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.home .lead .cover {
+  flex: 1;
+  min-height: 440px;
+}
+.home .card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+}
+.home .card:active {
+  transform: scale(0.98);
+}
+.home .go {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--link);
+}
+.home .go u {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.home .go i {
+  display: inline-block;
+  font-style: normal;
+  transition: transform 0.3s;
+}
+.home .on .go i {
+  transform: translateX(5px);
+}
+.home .cover {
+  position: relative;
+  height: 272px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(90% 120% at 8% 10%, var(--x), transparent 70%), radial-gradient(80% 120% at 95% 15%, var(--y), transparent 70%), radial-gradient(110% 110% at 60% 110%, var(--z), transparent 75%), var(--base);
+}
+.home a.card:focus-visible .cover {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.home .ui {
+  --x:#FF9A62;
+  --y:#FF8FB4;
+  --z:#FFD65C;
+}
+.home .web {
+  --x:#62BEFF;
+  --y:#63E2CC;
+  --z:#D6F27C;
+}
+.home .pay {
+  --x:#A595FF;
+  --y:#FFA3D3;
+  --z:#93D8FF;
+}
+.home .cover > * {
+  position: absolute;
+  transition: transform var(--move), opacity var(--move);
+}
+.home .screen {
+  left: 50%;
+  top: 50%;
+  height: min(76%, 420px);
+  aspect-ratio: 485 / 617;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(34, 34, 30, 0.1333333333), 0 14px 34px rgba(34, 34, 30, 0.2392156863);
+  transform: translate(-50%, -50%);
+}
+.home .screen img, .home .screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home .screen video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.home .playing video {
+  opacity: 1;
+}
+.home .side {
+  height: min(62%, 340px);
+}
+.home .l {
+  transform: translate(-72%, -50%) rotate(-5deg);
+}
+.home .r {
+  transform: translate(-28%, -50%) rotate(5deg);
+}
+.home .on .l {
+  transform: translate(-118%, -50%) rotate(-7deg);
+}
+.home .on .r {
+  transform: translate(18%, -50%) rotate(7deg);
+}
+.home .win {
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  width: min(84%, 372px);
+  aspect-ratio: 1680 / 1000;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(34, 34, 30, 0.1333333333), 0 10px 26px rgba(10, 108, 143, 0.2509803922);
+}
+.home .lead .win {
+  width: min(88%, 620px);
+}
+.home .win > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.home {
+  /* the new window grows out of the button, over the homepage */
+}
+.home .pop {
+  transform-origin: 12% 82%;
+  transform: scale(0.12);
+  opacity: 0;
+  transition: transform 0.25s ease-in, opacity 0.2s;
+}
+.home .on .pop {
+  transform: translate(12px, 12px) scale(0.96);
+  opacity: 1;
+  transition: transform 0.5s 0.48s cubic-bezier(0.2, 1.25, 0.4, 1), opacity 0.04s 0.48s;
+}
+.home .on .first {
+  transform: translate(-12px, -12px) scale(0.96);
+  transition-delay: 0.48s;
+}
+.home {
+  /* the Find a Tao Bin button, cut from the screenshot so it can be pressed */
+}
+.home .btn {
+  position: absolute;
+  left: 3.452%;
+  top: 77.6%;
+  width: 17.619%;
+  height: 9.2%;
+  background: #ECECEC;
+  opacity: 0;
+}
+.home .btn i {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(9.5% 2.8% 10.5% 2.8% round 99px);
+}
+.home .btn img {
+  position: absolute;
+  width: 567.568%;
+  height: 1086.957%;
+  left: -19.595%;
+  top: -843.478%;
+  max-width: none;
+}
+.home .on .btn {
+  opacity: 1;
+}
+.home .on .btn i {
+  animation: press 0.42s 0.08s ease-in-out;
+}
+@keyframes press {
+  45% {
+    transform: scale(0.84);
+    filter: brightness(0.84);
+  }
+}
+.home .phone {
+  left: 50%;
+  top: 26px;
+  width: 286px;
+  height: 420px;
+  margin-left: -143px;
+  border: 8px solid #22221E;
+  border-radius: 38px;
+  background: #FBFBFD;
+  box-shadow: 0 12px 30px rgba(90, 63, 208, 0.3019607843);
+  overflow: hidden;
+}
+.home .phone::before {
+  content: "";
+  z-index: 1;
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 66px;
+  height: 17px;
+  margin-left: -33px;
+  border-radius: 9px;
+  background: #22221E;
+}
+.home .bar {
+  height: 80px;
+  padding-top: 32px;
+  background: #F0F0F4;
+  border-bottom: 1px solid #DFDFE6;
+  display: grid;
+  justify-items: center;
+}
+.home .bar svg {
+  width: 38px;
+  height: 38px;
+}
+.home .sms {
+  margin: 14px 26px 0 12px;
+  padding: 10px 13px 11px;
+  border-radius: 17px 17px 17px 5px;
+  background: #E6E6EC;
+  color: #22221E;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.home .sms {
+  transform-origin: 0 100%;
+}
+.home .on .phone {
+  transform: translateY(-10px) scale(1.03);
+}
+.home .on .bar {
+  animation: buzz 0.4s linear;
+}
+.home .on .sms {
+  animation: arrive 0.5s 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+@keyframes buzz {
+  20%, 60% {
+    transform: translateX(-3px);
+  }
+  40%, 80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.7);
+  }
+}
+/* the large cover has spare height, so its two windows slide further apart */
+@media (min-width: 901px) {
+  .home .lead.on .pop {
+    transform: translate(16px, 52px) scale(0.96);
+  }
+  .home .lead.on .first {
+    transform: translate(-16px, -52px) scale(0.96);
+  }
+}
+@media (max-width: 900px) {
+  .home .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home .lead .cover {
+    min-height: 0;
+    height: min(72vw, 460px);
+    flex: none;
+  }
+}
+.home .line {
+  font-size: 17px;
+  margin-top: 2px;
+}
+/* the concept project: one wide, quieter card under the three covers */
+.home .part {
+  margin: 56px 0 0;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.home .sports {
+  --x:#63DFFF;
+  --y:#FFDD8A;
+  --z:#A9F0D1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.home .sports h2 {
+  margin-top: 0;
+}
+.home .sports .what {
+  margin: 12px 0 10px;
+  max-width: 42ch;
+}
+.home .ph {
+  left: 50%;
+  top: 34px;
+  width: 146px;
+  height: 300px;
+  margin-left: -73px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(34, 34, 30, 0.1333333333), 0 12px 28px rgba(34, 34, 30, 0.2);
+}
+.home .ph img {
+  display: block;
+  width: 100%;
+}
+/* three sign-up screens fold into one */
+.home .ph.l {
+  transform: translateX(-112%);
+}
+.home .ph.r {
+  transform: translateX(112%);
+}
+.home .ph.new {
+  opacity: 0;
+}
+.home .on .ph.l, .home .on .ph.r {
+  transform: none;
+}
+.home .on .ph.new {
+  opacity: 1;
+  transform: translateY(-10px) scale(1.04);
+  transition-delay: 0.32s;
+}
+@media (max-width: 900px) {
+  .home .sports {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .home .ph {
+    width: 104px;
+    margin-left: -52px;
+  }
+}
+</style></head><body>
+
+<!-- ===== HEADER (every page) ===== -->
+<header class="head"><div class="in">
+  <a class="name" href="#projects">Emir Shauqey</a>
+  <button type="button" aria-label="Back to top"><i class="tip" aria-hidden="true"></i><span><span class="far">Back to </span><span class="short">top</span></span></button>
+  <nav aria-label="Main"><a href="#about">About me</a></nav>
+</div></header>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="front">
+<main class="home">
+<h1>I find where customers get stuck, <br>then design the fix</h1>
+<p class="intro">At Tao Bin Malaysia, that means helping people find a machine, choose a drink and get help when one fails. Based in Selangor.</p>
+
+<div class="grid">
+<a class="card web lead" href="#website-and-funnel" data-page="study-web">
+  <div class="cover">
+    <div class="win first">
+      <img src="homepage.webp" alt="Tao Bin homepage with Find a Tao Bin and Get a Tao Bin buttons">
+      <span class="btn" aria-hidden="true"><i><img src="homepage.webp" alt=""></i></span>
+    </div>
+    <div class="win pop"><img src="mappage.webp" alt="Find a Tao Bin page with a map of machines"></div>
+  </div>
+  <h2>Website and funnel</h2>
+  <p class="line">Giving every visitor their own way in</p>
+  <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+</a>
+
+<a class="card pay" href="#payment-and-sms" data-page="study-pay">
+  <div class="cover">
+    <div class="phone">
+      <div class="bar"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="19" fill="#A9A7B8"/><path d="M10 13.5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7.500a3 3 0 0 1-3 3h-6.500l-5 4v-4h-.5a3 3 0 0 1-3-3z" fill="#fff"/></svg></div>
+      <div class="sms">RM0 TaoBinMalaysia: Oops! Sorry for the failed drink. Please use this code C1••••0A for a replacement drink. <span style="white-space:nowrap">EXP 18/12/25</span></div>
+    </div>
+  </div>
+  <h2>Payment and SMS</h2>
+  <p class="line">Keeping the promise after you pay</p>
+  <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+</a>
+
+<a class="card ui" href="#machine-ui" data-page="study-ui">
+  <div class="cover">
+    <div class="screen side l"><img src="mystery.webp" alt="Smoothie Mystery Cup machine screen"></div>
+    <div class="screen side r"><img src="plum.webp" alt="Asam Plum RM3.50 machine screen"></div>
+    <div class="screen"><img src="haunted.webp" alt="Haunted Black Halloween machine screen"><video src="haunted.mp4" muted loop playsinline preload="auto"></video></div>
+  </div>
+  <h2>Machine UI campaigns</h2>
+  <p class="line">Moving stock with a screen</p>
+  <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+</a>
+</div>
+
+<p class="part">Concept project</p>
+<a class="card sports" href="#sports-central" data-page="study-sports">
+  <div class="cover">
+    <div class="ph l"><img src="sc-v1-details.webp" alt="First version, sign-up screen 1: personal details"></div>
+    <div class="ph r"><img src="sc-v1-level.webp" alt="First version, sign-up screen 3: level for each sport"></div>
+    <div class="ph m"><img src="sc-v1-sports.webp" alt="First version, sign-up screen 2: choice of sports"></div>
+    <div class="ph new"><img src="sc-v2-signup.webp" alt="Second version: one sign-up screen"></div>
+  </div>
+  <div class="about-it">
+    <h2>Sports Central</h2>
+    <p class="line">From group chat to game day</p>
+    <p class="what">An app concept from 2022, taken from interviews to a tested prototype, then redesigned.</p>
+    <span class="go"><u>View mini case study</u> <i class="arw" aria-hidden="true"></i></span>
+  </div>
+</a>
+
+</main>
+<footer class="end"><div class="wrap">
+  <a href="mailto:emirshauqeynorhisham@gmail.com">Hiring for product design or UI/UX?<strong>Email me</strong></a>
+  <p>Emir Shauqey<br>Background in architecture</p>
+  <p>Based in Selangor<br><a href="#about">About and CV</a><br><a href="https://www.linkedin.com/in/emir-shauqey-nor-hisham-49a881218/">LinkedIn</a><br><span class="addr">emirshauqeynorhisham<wbr>@gmail.com</span></p>
+</div></footer>
+</div>
+
+<!-- ===== CASE STUDY 1: MACHINE UI CAMPAIGNS ===== -->
+<style>
+.cs {
+  /* Shared by every case study. For another project, change only --x, --y and --z. */
+}
+.cs {
+  color-scheme: light;
+  --base:#FFFEF6;
+  --line:#E6E6DF;
+  --ink:#22221E;
+  --quiet:#66645A;
+  --link:#0A6C8F;
+  --x:#FF9A62;
+  --y:#FF8FB4;
+  --z:#FFD65C;
+}
+.cs * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.cs {
+  margin: 0;
+  background: var(--base);
+  color: var(--ink);
+  font: 17px / 1.6 Plex, system-ui, sans-serif;
+  overflow-x: clip;
+}
+:is(.cs, .front) .wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.cs h1, .cs h2, .cs h3, .cs h4 {
+  font-family: "Plex Cond", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.cs p, .cs ul, .cs ol, .cs dl, .cs dd, .cs figure {
+  margin: 0;
+  padding: 0;
+}
+.cs p + p {
+  margin-top: 1em;
+}
+.cs img, .cs video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.cs a {
+  color: var(--link);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.cs a:focus-visible, .cs button:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.cs figcaption, .cs .cap {
+  margin-top: 12px;
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 64ch;
+}
+.cs .wash {
+  border-radius: 4px;
+  background: radial-gradient(90% 120% at 8% 10%, var(--x), transparent 70%), radial-gradient(80% 120% at 95% 15%, var(--y), transparent 70%), radial-gradient(110% 110% at 60% 110%, var(--z), transparent 75%), var(--base);
+}
+.cs .art {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(34, 34, 30, 0.1333333333), 0 14px 34px rgba(34, 34, 30, 0.2);
+}
+.cs .note {
+  font: 600 18px / 1.35 Klee, cursive;
+}
+.cs {
+  /* a campaign's animated top banner */
+}
+.cs .ban {
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(34, 34, 30, 0.1333333333);
+}
+.cs .ban video {
+  width: 100%;
+  transform: scale(1.008);
+}
+@media (max-width: 620px) {
+  .cs .ban button {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs *, .cs *::before, .cs *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.cs .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.cs .top a {
+  padding: 10px 0;
+}
+.cs .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 48px;
+  align-items: stretch;
+}
+.cs .hero .say {
+  align-self: center;
+  padding: 12px 0;
+}
+.cs h1 {
+  font-size: clamp(23px, 2.7vw, 31px);
+  line-height: 1.2;
+  color: var(--quiet);
+}
+.cs .say p {
+  font-size: 19px;
+  line-height: 1.55;
+  margin-top: 20px;
+  max-width: 46ch;
+}
+.cs .stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 190px);
+  justify-content: center;
+  gap: 0 34px;
+  padding: 38px 24px;
+}
+.cs {
+  /* the machine's own screen, with its black frame */
+}
+.cs .machine {
+  position: relative;
+  width: min(100%, 292px);
+  border: 9px solid #1B1B19;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1B1B19;
+  box-shadow: 0 18px 40px rgba(34, 34, 30, 0.2509803922);
+}
+.cs .machine video {
+  width: 100%;
+}
+.cs .stage .notes {
+  position: relative;
+}
+.cs .stage .note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+}
+.cs .stage .machine {
+  justify-self: end;
+}
+.cs .stage .note::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 0.68em;
+  width: 30px;
+  border-top: 1.5px solid var(--ink);
+}
+.cs {
+  /* the rest of each pointer line, drawn over the screen itself */
+}
+.cs .ptr {
+  position: absolute;
+  right: 0;
+  margin-top: 3px;
+  border-top: 1.5px solid var(--ink);
+}
+.cs .ptr::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px #fff;
+}
+.cs .vid {
+  position: relative;
+}
+.cs .vid button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(34, 34, 30, 0.8);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.cs .vid svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.cs .vid .play, .cs .vid.off .pause {
+  display: none;
+}
+.cs .vid.off .play {
+  display: block;
+}
+@media (max-width: 860px) {
+  .cs .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .cs .stage {
+    padding: 28px 18px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0 26px;
+  }
+  .cs .stage .note {
+    font-size: 17px;
+  }
+  .cs .stage .note::before {
+    width: 20px;
+  }
+}
+.cs .brief {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 34px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.cs .brief div {
+  padding: 18px 26px 24px 0;
+}
+.cs .brief div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 26px;
+}
+.cs .brief h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+.cs .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 40px;
+  padding: 14px 0;
+  color: var(--quiet);
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.cs .facts b {
+  font-weight: 400;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .cs .brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs .brief div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+  }
+}
+.cs {
+  /* every section: heading on the left stays in view, content on the right */
+}
+.cs .sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.1fr);
+  gap: 24px 40px;
+  margin-top: 88px;
+}
+.cs .sec > h2 {
+  font-size: 34px;
+  position: sticky;
+  top: calc(var(--head) + 24px);
+  align-self: start;
+}
+.cs .text {
+  max-width: 64ch;
+}
+.cs .slots {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 44px;
+  margin-top: 34px;
+  align-items: center;
+}
+.cs .drawn {
+  position: relative;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cs .drawn img {
+  width: 100%;
+}
+.cs .pin {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+}
+.cs .drawn .pin {
+  position: absolute;
+  box-shadow: 0 0 0 3px #fff;
+}
+.cs .drawn .vid {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.cs .drawn .vid video {
+  width: 100%;
+}
+.cs .drawn .vid button {
+  width: 36px;
+  height: 36px;
+  right: 6px;
+  bottom: 6px;
+}
+.cs {
+  /* the campaign whose banner is playing */
+}
+.cs .pin {
+  transition: background 0.3s, color 0.3s;
+}
+.cs .pin.now {
+  background: var(--z);
+  color: var(--ink);
+}
+.cs .goals {
+  list-style: none;
+}
+.cs .goals li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.cs .goals li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.cs .goals h3 {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+@media (max-width: 860px) {
+  .cs .sec {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 64px;
+  }
+  .cs .sec > h2 {
+    position: static;
+  }
+}
+@media (max-width: 620px) {
+  .cs .slots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .cs .drawn {
+    max-width: 270px;
+    margin: 0 auto;
+  }
+}
+.cs .out {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.cs .out li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 4px 32px;
+}
+.cs .out h3 {
+  font-size: 23px;
+}
+@media (max-width: 620px) {
+  .cs .out li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.cs .steps {
+  list-style: none;
+  counter-reset: s;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 16px;
+}
+.cs .steps li {
+  counter-increment: s;
+  position: relative;
+}
+.cs {
+  /* an arrow runs from each step's heading towards the next step */
+}
+.cs .steps li:not(:last-child) h3::after {
+  content: "";
+  flex: 1 0 24px;
+  height: 10px;
+  margin-left: 12px;
+  background: var(--arrow-right);
+}
+.cs .steps h3 {
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+.cs .steps h3::before {
+  content: counter(s) ".";
+  margin-right: 0.25em;
+}
+.cs .steps p {
+  font-size: 16px;
+  line-height: 1.5;
+  padding-right: 16px;
+}
+.cs .spec {
+  margin-top: 48px;
+}
+.cs .spec img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+.cs .lead {
+  display: grid;
+  grid-template-columns: 2fr minmax(230px, 1fr);
+  margin: 48px 0 0;
+  position: relative;
+  border-top: 2px solid var(--ink);
+}
+.cs .lead div {
+  position: relative;
+  padding: 16px 16px 0 0;
+}
+.cs .lead div::before, .cs .lead .go::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.cs .lead .go {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 16px 0 0;
+  text-align: right;
+}
+.cs .lead .go::before {
+  display: none;
+}
+.cs .lead .go::after {
+  left: auto;
+  right: 0;
+}
+.cs {
+  /* keeps the last step's text clear of Launch */
+}
+@media (min-width: 761px) {
+  .cs .lead div:nth-child(2) {
+    padding-right: 84px;
+  }
+}
+.cs .lead h3 {
+  font-size: 21px;
+}
+.cs .lead p {
+  font-size: 16px;
+  line-height: 1.45;
+  max-width: 30ch;
+}
+@media (max-width: 760px) {
+  .cs .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs .lead {
+    display: block;
+    border-top: 0;
+    border-left: 2px solid var(--ink);
+  }
+  .cs .lead div, .cs .lead .go {
+    position: relative;
+    text-align: left;
+    padding: 0 0 22px 22px;
+  }
+  .cs .lead .go {
+    padding-bottom: 0;
+  }
+  .cs .lead div::before, .cs .lead .go::after {
+    left: -7px;
+    right: auto;
+    top: 7px;
+  }
+}
+@media (max-width: 460px) {
+  .cs .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cs .steps li:not(:last-child) h3::after {
+    display: none;
+  }
+  /* a short arrow in the middle, between one step and the next */
+  .cs .steps li:not(:last-child)::after {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 34px;
+    margin: 16px auto 2px;
+    background: var(--arrow-down);
+  }
+}
+.cs .camps {
+  margin-top: 104px;
+}
+.cs .camps > h2 {
+  font-size: 34px;
+  border-top: 1px solid var(--ink);
+  padding-top: 26px;
+}
+.cs .camp {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 30px 40px;
+  align-items: center;
+}
+.cs {
+  /* a faint line and equal space between campaigns */
+}
+.cs .camp ~ .camp {
+  margin-top: 80px;
+  padding-top: 80px;
+  border-top: 1px solid #CFCFC6;
+}
+@media (max-width: 860px) {
+  .cs .camp ~ .camp {
+    margin-top: 56px;
+    padding-top: 56px;
+  }
+}
+.cs .camp h3 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  margin: 4px 0 14px;
+}
+.cs .got {
+  margin-top: 26px;
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+  max-width: 64ch;
+}
+.cs .got h4 {
+  font-size: 21px;
+  margin-bottom: 2px;
+}
+.cs .got p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.cs .when {
+  color: var(--quiet);
+  font-size: 16px;
+}
+.cs .camp > * {
+  grid-column: span 12;
+}
+.cs .res .got {
+  margin-top: 0;
+}
+.cs .six {
+  padding: 44px 24px;
+  display: grid;
+  gap: 20px;
+  place-items: center;
+}
+.cs .six .vid {
+  width: min(100%, 330px);
+}
+.cs .six .ban {
+  width: 100%;
+}
+.cs .six video {
+  width: 100%;
+}
+.cs .names {
+  list-style: none;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.cs .names li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.cs .names span {
+  color: var(--quiet);
+  text-align: right;
+}
+@media (max-width: 860px) {
+  .cs .camp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs .camp > * {
+    grid-column: 1 !important;
+  }
+}
+@media (min-width: 861px) {
+  .cs .camp > .a {
+    grid-column: span 6;
+  }
+  .cs .camp > .b {
+    grid-column: span 5;
+  }
+  .cs .camp > .a5 {
+    grid-column: span 4;
+  }
+  .cs .camp > .b7 {
+    grid-column: span 8;
+  }
+  .cs .camp > .m7 {
+    grid-column: span 7;
+  }
+}
+.cs .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 620px) {
+  .cs .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+.cs .lanes {
+  position: relative;
+  margin-top: 28px;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 4px 0 14px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 16.666%);
+}
+.cs .lanes p {
+  position: relative;
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 3px;
+  font-size: 16px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.cs .months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  color: var(--quiet);
+  font-size: 15px;
+  padding-top: 6px;
+}
+.cs .swap {
+  padding: 48px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.cs {
+  /* a banner with its menu tile below */
+}
+.cs .duo {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  align-self: start;
+}
+.cs .duo .ban {
+  width: 100%;
+}
+.cs .duo .art {
+  width: min(100%, 300px);
+}
+.cs .swap .note {
+  text-align: center;
+}
+.cs .swap .arr {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 12px auto 0;
+  background: var(--arrow-right);
+}
+@media (max-width: 760px) {
+  .cs .swap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 16px;
+  }
+  .cs .swap .mid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+  .cs .swap .mid br {
+    display: none;
+  }
+  .cs .swap .arr {
+    width: 10px;
+    height: 40px;
+    margin: 0;
+    background: var(--arrow-down);
+  }
+}
+.cs .ten {
+  display: grid;
+  grid-template-columns: 6fr 3fr minmax(84px, 1fr);
+  gap: 22px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.cs .cups {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.cs .cups svg {
+  flex: 0 1 60px;
+  height: auto;
+  overflow: visible;
+}
+.cs .ten p {
+  margin-top: 12px;
+  line-height: 1.4;
+}
+@media (max-width: 620px) {
+  .cs .ten {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .cs .cups svg {
+    max-width: 40px;
+  }
+}
+.cs .grid6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+.cs .grid6 button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--quiet);
+  text-align: left;
+  cursor: pointer;
+}
+.cs .grid6 img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s;
+}
+.cs .grid6 [aria-pressed=true] img {
+  outline-color: var(--ink);
+}
+.cs .grid6 b {
+  font-weight: 400;
+  color: var(--link);
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+@media (max-width: 860px) {
+  .cs .grid6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .cs .grid6 {
+    gap: 22px 12px;
+  }
+}
+/* one footer design for every page, home included */
+.front .end {
+  font: 17px / 1.6 Plex, system-ui, sans-serif;
+}
+.front .end a {
+  color: var(--link);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.front .end a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.end .addr {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+:is(.cs, .front) .end {
+  margin-top: 96px;
+  border-top: 1px solid var(--ink);
+}
+:is(.cs, .front) .end .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+:is(.cs, .front) .end .wrap > * {
+  padding: 22px 24px 40px 0;
+}
+:is(.cs, .front) .end .wrap > * + * {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+:is(.cs, .front) .end strong {
+  display: block;
+  font: 700 30px / 1.15 "Plex Cond", sans-serif;
+  margin-top: 2px;
+}
+:is(.cs, .front) .end p {
+  color: var(--quiet);
+  margin: 0;
+}
+:is(.cs, .front) .end p a {
+  display: inline-block;
+  padding: 9px 0;
+}
+@media (max-width: 760px) {
+  :is(.cs, .front) .end .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.cs, .front) .end .wrap > * {
+    padding: 18px 0;
+  }
+  :is(.cs, .front) .end .wrap > * + * {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+  }
+}
+.cs .say .sub {
+  font: 700 clamp(40px, 5.6vw, 66px) / 1.02 "Plex Cond", "Arial Narrow", sans-serif;
+  color: var(--ink);
+  margin-top: 8px;
+  text-wrap: balance;
+}
+.cs .say .sub + p {
+  margin-top: 18px;
+}
+</style>
+<div class="cs" id="study-ui" hidden>
+<nav class="wrap top" aria-label="Back"><a href="#projects"><i class="arw back" aria-hidden="true"></i>All projects</a></nav>
+<header class="wrap hero">
+  <div class="say">
+    <h1>Machine UI campaigns</h1>
+    <p class="sub">Moving stock with a screen</p>
+    <p>Tao Bin drinks machines have no staff, so the touchscreen is the only salesperson. I design the campaigns that run on it: clearing stock before it expires, swapping old ingredients out and launching new drinks.</p>
+  </div>
+  <figure class="wash stage">
+    <div class="machine vid"><video src="halloween-machine.mp4" poster="halloween-machine.webp" muted loop playsinline preload="none" aria-label="Halloween campaign running on a real Tao Bin machine"></video><span class="ptr" style="left:84%;top:7%"></span><span class="ptr" style="left:46%;top:45.700%"></span></div>
+    <div class="notes">
+      <p class="note" style="top:7%">Banner across the top of the menu</p>
+      <p class="note" style="top:44%">Animated tile, first slot in Top Sellers. Tap it to order.</p>
+    </div>
+  </figure>
+</header>
+
+<div class="wrap">
+  <section class="brief" aria-label="The case study in short">
+    <div><h2>Problem</h2><p>Ingredients expire and the menu keeps changing. Operations often needed customers to order something different, against a deadline.</p></div>
+    <div><h2>What I did</h2><p>Used the machine's own screen to steer what people ordered: the right drinks, price and look, with clearance in the slot people tap most.</p></div>
+    <div><h2>Result</h2><p>The RM1.99 Jasmine campaign cleared an entire forecast surplus more than a week before the replacement ingredient launched. None of it went to waste.</p></div>
+  </section>
+  <div class="facts"><span>Role <b>Designer and campaign co-owner</b></span><span>Since <b>August 2024</b></span><span>Scale <b>16 campaigns, 300 machines</b></span><span>Tools <b>Illustrator, Photoshop, After Effects, Firefly</b></span></div>
+</div>
+
+<section class="wrap sec">
+  <h2>My role</h2>
+  <ul class="out">
+    <li><h3>Planning</h3><p>Chose the drinks, price and angle with my brand manager, and scheduled the campaigns so they didn't compete.</p></li>
+    <li><h3>Design and motion</h3><p>Designed the menu screens and animated the banners.</p></li>
+    <li><h3>Handover</h3><p>Created the User Journey spec, the guide for loading each campaign onto 300 machines.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>The problem</h2>
+  <div>
+    <div class="text">
+      <p>Customers decide in seconds. Behind the screen, ingredients have expiry dates, the menu keeps changing, and new drinks need someone to try them first.</p>
+      <p>So operations often needed to change what people ordered, usually against a deadline. Those goals often landed in the same month and competed for the same few slots. This was the screen in April 2026, with the top banner taking turns between the same three campaigns:</p>
+    </div>
+    <div class="slots">
+      <figure class="drawn"><img loading="lazy" src="april.webp" width="760" height="1379" alt="Machine menu mock-up with Asam Plum, Vanilla and Tao Bin Lovers tiles in the first three slots">
+        <div class="vid" id="april"><video width="1080" height="380" muted playsinline preload="none" aria-label="Top banner, taking turns between Asam Plum, Vanilla and Tao Bin Lovers"></video></div>
+        <span class="pin" style="left:3%;top:31%">1</span><span class="pin" style="left:86%;top:31%">2</span><span class="pin" style="left:3%;top:61.500%">3</span></figure>
+      <ol class="goals">
+        <li><span class="pin" aria-hidden="true">1</span><div><h3>Clear</h3><p>Use up plum stock before it expired, at a promo price.</p></div></li>
+        <li><span class="pin" aria-hidden="true">2</span><div><h3>Launch</h3><p>Get people to try 12 new vanilla drinks.</p></div></li>
+        <li><span class="pin" aria-hidden="true">3</span><div><h3>Engage</h3><p>Give people a reason to come back, with a six-month tumbler giveaway.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Customer insight</h2>
+  <div>
+    <p class="text">I often watch customers at a machine, or try a screen with someone. Two things keep coming up:</p>
+    <ul class="out" style="margin-top:24px">
+      <li><h3>The first slot gets tapped most</h3><p>So I put the campaigns with stock to clear there: Halloween, Plum and Jasmine.</p></li>
+      <li><h3>Colour, price and motion excite people</h3><p>So I design around that: strong colour first, or the price as the biggest thing on the screen. The top banner adds the motion, with a looping animation that catches the eye before people reach the menu.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Process</h2>
+  <div>
+    <ol class="steps">
+      <li><h3>Brief</h3><p>Management or supply chain brings the goal, the stock involved and the deadline. We make a brief plan.</p></li>
+      <li><h3>Type</h3><p>Clear, swap, launch, engage or reprice. The type sets the tone and the urgency.</p></li>
+      <li><h3>Concept</h3><p>The angle customers see, such as an event instead of a clearance.</p></li>
+      <li><h3>Design and motion</h3><p>Menu screens and one short looping animation. Reviews with my brand manager, the COO and sometimes the CEO mostly adjust colour and size, to control where the eye goes first.</p></li>
+      <li><h3>Spec</h3><p>With the artwork done, I set out where it appears, which file plays and when it runs beside other campaigns.</p></li>
+      <li><h3>Deploy and track</h3><p>The software team loads my finished files into the machines. We follow results with the brand and supply chain teams.</p></li>
+    </ol>
+    <figure class="spec"><img src="spec.webp" loading="lazy" width="1500" height="965" alt="Spec page showing the Mystery Cup campaign on the welcome, promotion and drinks screens">
+      <figcaption>A page from the Mystery Cup spec. The software team and I don't share a first language, so I kept it mostly pictures: which screen, which slot, which file.</figcaption></figure>
+    <div class="lead">
+      <div><h3>2 to 3 months before</h3><p>We plan the campaign. The design itself takes about a week of focused work, sometimes less.</p></div>
+      <div><h3>1 month before</h3><p>Files and spec go to the software team.</p></div>
+      <div class="go"><h3>Launch</h3></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap camps"><h2>Four problems, four different answers</h2>
+<p class="text" style="margin-top:12px">Each campaign has two parts that share one look: an animated banner across the top of the screen, and a tile in the menu.</p>
+
+<article class="camp">
+  <div class="a wash six"><div class="vid ban"><video src="b-halloween.mp4" poster="b-halloween.webp" width="1080" height="380" muted loop playsinline preload="none" aria-label="Haunted Black top banner: zombie hands hold drinks under a full moon"></video></div>
+  <div class="vid art" style="overflow:hidden"><video src="haunted.mp4" poster="haunted.webp" muted loop playsinline preload="none" aria-label="Haunted Black animation: a zombie head springs out of a cup"></video></div></div>
+  <div class="a">
+    <p class="when">Halloween, October 2025</p>
+    <h3>Turn a clearance into an event</h3>
+    <p>Pepsi stock needed clearing during the quiet year-end period, when many customers are away. A discount would have looked like a clearance. My idea was to build eight drinks on Pepsi and give them folklore names, so they felt like something to try.</p>
+    <ul class="names">
+      <li>Red Moon <span>Pepsi, strawberry, lime</span></li>
+      <li>Cursed Coffee <span>Pepsi, coffee, yuzu</span></li>
+      <li>Midnight's Enigma <span>Pepsi, plum, lime</span></li>
+      <li>Soil of 7 Graveyards <span>Pepsi, milk, Oreo</span></li>
+    </ul>
+    <div class="got"><h4>Outcome</h4><p>Customers posted social media stories about the oddly named drinks, during a quiet season.</p></div>
+  </div>
+</article>
+
+<article class="camp">
+  <div class="pair"><div class="vid ban "><video src="b-plum.mp4" poster="b-plum.webp" width="1080" height="380" muted loop playsinline preload="none" aria-label="Asam Plum top banner, RM3.50"></video></div><div class="vid ban "><video src="b-vanilla.mp4" poster="b-vanilla.webp" width="1080" height="380" muted loop playsinline preload="none" aria-label="Vanilla top banner, new"></video></div></div>
+  <div class="b7">
+    <p class="when">Plum, Vanilla and Tumbler Giveaway, April 2026</p>
+    <h3>Give opposite goals their own slot</h3>
+    <div class="text"><p>A clearance says "last chance". A launch says "brand new". Mixed together, each weakens the other. So plum took slot 1, vanilla took slot 2 and the giveaway took slot 3, each with its own look and its own dates.</p>
+    <p>My brand manager and I also planned the dates together, so different promo types did not compete for attention.</p></div>
+    <figure>
+      <div class="lanes">
+        <p style="margin-left:57.500%;width:17.700%;background:var(--x)">Plum</p>
+        <p style="margin-left:57.500%;width:25.400%;background:var(--z)">Vanilla</p>
+        <p style="background:var(--y)">Tumbler Giveaway</p>
+      </div>
+      <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+      <figcaption>Pepsi funded the giveaway. My part was how it looked on screen.</figcaption>
+    </figure>
+    <div class="got"><h4>Outcome</h4><p>Vanilla launched on its planned date, with the other two campaigns running beside it.</p></div>
+  </div>
+  <figure class="a5"><div class="machine vid" style="margin:0 auto"><video src="plum-machine.mp4" poster="plum-machine.webp" muted loop playsinline preload="none" aria-label="A hand taps Top Sellers on a real machine and the plum, vanilla and tumbler tiles appear"></video></div>
+  <figcaption style="text-align:center;margin-inline:auto">All three live on a machine</figcaption></figure>
+</article>
+
+<article class="camp">
+  <div class="a">
+    <p class="when">RM1.99 Jasmine, August 2026</p>
+    <h3>Use price to meet a fixed deadline</h3>
+  </div>
+  <div class="a"><p>Supply chain forecast more jasmine than we would normally use, and oat milk was coming to replace it. Jasmine was also one of the less popular flavours. So we went below our usual RM2.50 promo price, to RM1.99, and made that price the biggest thing on the screen.</p></div>
+  <figure><div class="wash swap">
+    <div class="duo"><div class="vid ban"><video src="b-jasmine.mp4" poster="b-jasmine.webp" width="1080" height="380" muted loop playsinline preload="none" aria-label="Jasmine Craze top banner, only RM1.99"></video></div>
+    <img class="art" src="jasmine-ui.webp" width="484" height="616" loading="lazy" alt="Jasmine Craze menu tile, only RM1.99, until stock lasts"></div>
+    <div class="mid note"><span>Jasmine out, <br>oat milk in</span><i class="arr" aria-hidden="true"></i></div>
+    <div class="duo"><div class="vid ban"><video src="b-oatmilk.mp4" poster="b-oatmilk.webp" width="1080" height="380" muted loop playsinline preload="none" aria-label="Oat Milk launch top banner"></video></div>
+    <img class="art" src="oatmilk.webp" width="484" height="616" loading="lazy" alt="Oat Milk menu tile"></div>
+  </div></figure>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>The entire forecast surplus was cleared more than a week before oat milk launched, so none of it was wasted. Confirmed by the supply chain team.</p></div></div>
+</article>
+
+<article class="camp">
+  <div class="b">
+    <p class="when">Mystery Cup, June 2025</p>
+    <h3>Turn a long menu into a game</h3>
+    <p>A menu of 230+ drinks hides a lot of them. Mystery Cup asked for one easy choice, milk, tea or coffee, then surprised them with a smoothie from that group. It put 19 drinks in front of people who might never have picked them.</p>
+  </div>
+  <div class="m7"><div class="vid ban "><video src="b-mystery.mp4" poster="b-mystery.webp" width="1080" height="380" muted loop playsinline preload="none" aria-label="Mystery Cup top banner: a cursor taps the banner and it splits into Random Tea, Random Coffee and Random Milk"></video></div>
+  <p class="cap">The banner plays out the game before anyone touches the screen: tap, then pick tea, coffee or milk.</p></div>
+  <figure>
+    <div class="ten">
+      <div><div class="cups" data-n="6" data-c="#FFD65C"></div><p>6 cheaper drinks</p></div>
+      <div><div class="cups" data-n="3" data-c="#FF9A62"></div><p>3 pricier drinks</p></div>
+      <div><div class="cups" data-n="1" data-c="#FF8FB4"></div><p>1 premium</p></div>
+    </div>
+    <figcaption>Every 10 campaign orders on a machine followed this mix, grouped here by type.</figcaption>
+  </figure>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>Customers got a surprise with every cup, while the cost stayed predictable.</p></div></div>
+</article>
+</div>
+
+<section class="wrap" style="margin-top:88px">
+  <h2 style="font-size:34px">The same system shipped 10 campaigns in 2026</h2>
+  <p class="text" style="margin-top:12px">Plum, Vanilla, the Tumbler Giveaway and Jasmine are above. Here are four more, plus the next two, which launch in January 2027. Pick a tile to play its banner.</p>
+  <div class="vid ban" id="reel" style="margin-top:28px"><video width="1080" height="380" muted playsinline preload="none"></video></div>
+  <div class="grid6" id="six"></div>
+  <p class="cap" style="margin-top:24px">Most of the still photos were made with Adobe Firefly and post-edited in Photoshop. I also blended short Firefly clips into every banner here except Ovaltine.</p>
+</section>
+
+<section class="wrap sec">
+  <h2>What I'd do differently</h2>
+  <div class="text"><p>On Mystery Cup, I would make the value of the drinks clearer in the design, so customers understand the game behind it. I would also add well-known drinks like latte to draw more people in.</p></div>
+</section>
+
+<footer class="end"><div class="wrap">
+  <a href="#website-and-funnel">Next case study<strong>Website and funnel</strong></a>
+  <p>Emir Shauqey<br>Background in architecture</p>
+  <p>Based in Selangor<br><a href="#about">About and CV</a><br><a href="https://www.linkedin.com/in/emir-shauqey-nor-hisham-49a881218/">LinkedIn</a></p>
+</div></footer>
+</div>
+
+<!-- ===== CASE STUDY 2: WEBSITE AND FUNNEL ===== -->
+<style>
+/* same layout as case study 1; only the three gradient colours change */
+.cs.site{--x:#62BEFF;--y:#63E2CC;--z:#D6F27C}
+.site .shot{display:block;width:100%;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(34,34,30,.13),0 10px 26px rgba(10,108,143,.18)}
+
+/* hero: the homepage, with a line from each button to the page it opens */
+.site .fan{padding:34px 30px 28px;align-self:center}
+.site .from{position:relative;aspect-ratio:1000/690}
+.site .from svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.site .from path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:draw .8s .4s ease-in-out backwards}
+.site .to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.site .to img{aspect-ratio:4/3;object-fit:cover;object-position:50% 0}
+.site .to>div{animation:open .45s 1.05s cubic-bezier(.2,1.2,.4,1) backwards}
+.site .to .note{margin-top:12px;font-size:16px;line-height:1.25}
+@media(min-width:1100px),(min-width:621px) and (max-width:860px){.site .to .note{white-space:nowrap}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes open{from{opacity:0;transform:translateY(-14px) scale(.9)}}
+
+/* a screenshot with numbered pins, and what each pin means */
+.site .slots{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin-top:0}
+.site .slots.map{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+.site .drawn{background:#fff;border-color:#CFCFC6}
+.site .drawn.pad{padding:18px}
+.site .goals.big{margin-top:28px}
+.site .camp{row-gap:44px}
+.site .camp .goals h3{font-size:22px;margin:0 0 2px}
+
+/* Process: two Figma drafts beside the live homepage */
+.site .drafts{margin-top:52px}
+.site .drafts ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.site .drafts h3{font-size:21px;margin:16px 0 4px}
+.site .drafts li p{font-size:16px;line-height:1.5}
+
+/* homepage buttons, before and after */
+.site .swap{margin-top:30px}
+.site .swap figure p{margin-top:10px;text-align:center;font-size:16px}
+
+.site .handset{width:min(100%,270px);margin:0 auto;border:8px solid var(--ink);border-radius:30px;background:#fff;box-shadow:0 14px 34px rgba(10,108,143,.22)}
+
+/* outcome numbers */
+.site .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;margin:18px 0 4px}
+.site .nums b{display:block;font:700 clamp(32px,4vw,46px)/1.1 "Plex Cond","Arial Narrow",sans-serif}
+.site .nums span{display:block;font-size:16px;line-height:1.4;color:var(--quiet);max-width:26ch}
+.site .res .got{max-width:none}
+.site .res .got>p{max-width:64ch}
+.site .got .cap{font-size:15px;margin-top:16px}
+
+/* two routes, side by side */
+.site .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;max-width:760px;margin:0 auto;text-align:center;line-height:1.35}
+.site .flow div{border:1px solid var(--ink);border-radius:6px;padding:12px 14px;font-size:15px;color:var(--quiet);background:var(--base);align-content:center}
+.site .flow b{display:block;font:700 19px/1.2 "Plex Cond","Arial Narrow",sans-serif;color:var(--ink)}
+.site .flow .all{grid-column:1/-1;justify-self:center;width:min(100%,440px)}
+.site .flow .mine{background:#CDE9FF}
+.site .flow .coo{background:#EDF8C6}
+.site .flow i{height:36px;padding:4px 0;background:var(--arrow-down)}
+.site .key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin:20px 0 0;color:var(--quiet);font-size:15px}
+.site .key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:1px solid var(--ink);border-radius:3px;vertical-align:-2px;background:var(--c)}
+@media(max-width:860px){
+  .site .slots,.site .slots.map{grid-template-columns:minmax(0,1fr);gap:20px}
+  .site .drafts{margin-top:32px}
+  .site .drawn{max-width:none;margin:0}
+}
+@media(max-width:620px){
+  .site .drafts ol{grid-template-columns:minmax(0,1fr)}
+  .site .fan{padding:20px 16px}
+  .site .to{gap:14px}
+  .site .drawn .pin{width:25px;height:25px;font-size:14px;box-shadow:0 0 0 2px #fff}
+  .site .drawn.pad{padding:8px}
+  .site .nums{grid-template-columns:minmax(0,1fr);gap:16px}
+  .site .nums span{max-width:none}
+  .site .flow{gap:0 12px}
+  .site .flow div{padding:10px 8px}
+}
+</style>
+<div class="cs site" id="study-web" hidden>
+<nav class="wrap top" aria-label="Back"><a href="#projects"><i class="arw back" aria-hidden="true"></i>All projects</a></nav>
+<header class="wrap hero">
+  <div class="say">
+    <h1>Website and funnel</h1>
+    <p class="sub">Giving every visitor their own way in</p>
+    <p>Tao Bin Malaysia's website began as an introduction with a single button. I turned that into two journeys: one for customers looking for a machine, and one for partners with space to host one.</p>
+  </div>
+  <figure class="wash fan">
+    <div class="from"><img class="shot" src="homepage.webp" width="1680" height="1000" alt="Tao Bin homepage with Find a Tao Bin and Get a Tao Bin buttons">
+      <svg viewBox="0 0 1000 690" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M80 500V690"/><path pathLength="1" d="M350 500V640H755V690"/></svg></div>
+    <div class="to">
+      <div><img class="shot" src="mappage.webp" alt="Find a Tao Bin page with a map of machines"><p class="note">Customers find a machine</p></div>
+      <div><img class="shot" src="install.webp" alt="Business page showing what a machine needs: size, power and location"><p class="note">Partners apply for a machine</p></div>
+    </div>
+  </figure>
+</header>
+
+<div class="wrap">
+  <section class="brief" aria-label="The case study in short">
+    <div><h2>Problem</h2><p>The homepage had one button, and it was for customers. Landlords who wanted a machine had no clear way in, so they rang the admin line until it was overwhelmed.</p></div>
+    <div><h2>What I did</h2><p>Split the homepage by audience. Customers keep their map of the nearest machines. Partners get a form that screens their location.</p></div>
+    <div><h2>Result</h2><p>Hosting enquiries now have a form that gives sales details they can rank. Find a Tao Bin is the site's third most visited page, with about 50,000 visits.</p></div>
+  </section>
+  <div class="facts"><span>Role <b>Website designer and builder</b></span><span>Since <b>2023</b></span><span>Scale <b>300 machines</b></span><span>For <b>Customers and partners</b></span><span>Tools <b>Figma, Wix, Wix Forms, Excel</b></span></div>
+</div>
+
+<section class="wrap sec">
+  <h2>My role</h2>
+  <ul class="out">
+    <li><h3>Idea</h3><p>Came up with both journeys, each from a business need I saw at work.</p></li>
+    <li><h3>Design and build</h3><p>Designed the site in Figma, then built it in Wix: the pages, the forms and the routing behind them.</p></li>
+    <li><h3>Upkeep</h3><p>Export the enquiries for the sales team, and update the machine map every month.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>The problem</h2>
+  <div>
+    <div class="text">
+      <p>A vending machine company grows in two ways: it finds places to put machines, and it gets people to walk up to them. In September 2023 the website helped with only one of those. Its single button, "Locate Tao Bin", opened a map of our machines.</p>
+      <p>But it had two groups to serve:</p>
+    </div>
+    <ol class="goals big">
+      <li><span class="pin" aria-hidden="true">1</span><div><h3>Partners</h3><p>Landlords and building managers who wanted a machine on their premises had nowhere on the homepage to say so.</p></div></li>
+      <li><span class="pin" aria-hidden="true">2</span><div><h3>Customers</h3><p>Someone who sees Tao Bin on social media has to find a machine before they can try a drink. As a start-up we needed that buzz, but without a machine to walk to, it never becomes a sale. That is why I built the map first.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Customer insight</h2>
+  <ul class="out">
+    <li><h3>People with space were already calling</h3><p>Hosting enquiries came in mostly as calls to the admin line. The interest was there, but it had no structure. That is when I saw the chance to build a first funnel.</p></li>
+    <li><h3>The nearest machine is not always open to you</h3><p>Some machines sit inside offices and factories that the public cannot enter. So showing where a machine is was not enough. The map also had to say who can use it.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>Process</h2>
+  <ol class="steps">
+    <li><h3>Need</h3><p>Start from something the business or a customer cannot do yet.</p></li>
+    <li><h3>Audience</h3><p>Decide who it is for, and what they came to do.</p></li>
+    <li><h3>Design</h3><p>Lay out the pages in Figma, through several iterations.</p></li>
+    <li><h3>Build</h3><p>Build the pages, forms and routing in Wix.</p></li>
+    <li><h3>Hand over</h3><p>I export the form responses to the sales team. They filter, rank and follow up.</p></li>
+    <li><h3>Keep current</h3><p>I update the map every month, as machines are added or removed.</p></li>
+  </ol>
+</section>
+<!-- outside the Process section, so the sliding heading stops before these pictures -->
+<div class="wrap drafts">
+  <figure>
+    <ol>
+      <li><img class="shot" src="draft-1.webp" width="1100" height="654" loading="lazy" alt="First Figma draft: a drawn machine, the words The Robotic Barista and one Get Tao Bin button"><h3>Figma draft 1</h3><p>A drawn machine, a big slogan and one button.</p></li>
+      <li><img class="shot" src="draft-2.webp" width="1100" height="654" loading="lazy" alt="Second Figma draft: a photo of a customer ordering at a machine, with no button"><h3>Figma draft 2</h3><p>A real customer at a real machine, but nothing to press.</p></li>
+      <li><img class="shot" src="homepage.webp" width="1680" height="1000" loading="lazy" alt="The live homepage: a photo of the machine with Find a Tao Bin, Get a Tao Bin and Rewards buttons"><h3>Live today</h3><p>The machine up close, with a button for each thing people come to do.</p></li>
+    </ol>
+    <figcaption>Two early drafts of the homepage, next to the live one. Both drafts also had an empty section marked "Mapping", saved for the machine map.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap camps"><h2>One homepage, two journeys</h2>
+<p class="text" style="margin-top:12px">By October 2023, customers and partners each had their own button on the homepage. Customers kept the map, under a clearer name. Partners could finally raise their hand.</p>
+<figure>
+  <div class="wash swap">
+    <figure><img class="shot" src="btn-before.webp" width="720" height="116" loading="lazy" alt="One button: Locate Tao Bin"><p>September 2023</p></figure>
+    <div class="mid note"><span>One button, <br>then two</span><i class="arr" aria-hidden="true"></i></div>
+    <figure><img class="shot" src="btn-after.webp" width="720" height="116" loading="lazy" alt="Two buttons: Find a Tao Bin and Get a Tao Bin"><p>October 2023</p></figure>
+  </div>
+</figure>
+
+<article class="camp" style="margin-top:80px">
+  <div class="a">
+    <p class="when">Get a Tao Bin, from October 2023</p>
+    <h3>Turn phone calls into leads sales can rank</h3>
+    <p>A landlord's first question is whether their space would work. So the Business page answers that before asking for anything: about 1 sqm of floor, a standard 13A plug, a busy and secure spot, and no water piping.</p>
+    <p>Then the Location Owner form asks what sales needs to know before anyone makes a call.</p>
+  </div>
+  <figure class="a"><img class="shot" src="install.webp" width="1300" height="1098" loading="lazy" alt="Business page cards for size, power, locations, area and water"></figure>
+  <div class="slots">
+    <figure class="drawn pad"><img src="ownerform.webp" width="1100" height="943" loading="lazy" alt="Part of the Location Owner form, asking for location type, rental fee, machines, pedestrian traffic and cups per day">
+      <span class="pin" style="left:88%;top:34%">1</span><span class="pin" style="left:88%;top:47%">2</span><span class="pin" style="left:88%;top:64%">3</span><span class="pin" style="left:88%;top:81%">4</span></figure>
+    <ol class="goals">
+      <li><span class="pin" aria-hidden="true">1</span><div><h3>Place and rent</h3><p>What kind of location it is, and what it would cost us.</p></div></li>
+      <li><span class="pin" aria-hidden="true">2</span><div><h3>Machines</h3><p>How many they want.</p></div></li>
+      <li><span class="pin" aria-hidden="true">3</span><div><h3>Foot traffic</h3><p>How many people pass by.</p></div></li>
+      <li><span class="pin" aria-hidden="true">4</span><div><h3>Cups per day</h3><p>How much demand they expect.</p></div></li>
+    </ol>
+  </div>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>Every location sent through the form arrives with the same details, so sales can filter and rank them instead of sorting through calls. The sales team has told me it helps.</p>
+    <div class="nums"><div><b>30 to 50</b><span>enquiries a month today, on average</span></div><div><b>80 to 100</b><span>enquiries a month at launch, while events were running</span></div><div><b>~20,000</b><span>visits to the owner page, up to November 2026</span></div></div>
+    <p class="cap">These are enquiries, not signed locations. Events and offline marketing drove much of the launch peak, so I don't credit the website alone for it.</p></div></div>
+</article>
+
+<article class="camp">
+  <div class="a">
+    <p class="when">Get a Tao Bin, a second route in early 2026</p>
+    <h3>Let people refer a place they don't own</h3>
+    <p>Our COO asked for a way for the public and staff to refer locations and earn a commission. I rebuilt the site's routing to support a second route, then built the terms page and form. We worked out the contents together.</p>
+    <p>An agent doesn't own the space, so this form asks for two more things: photos of the spot, and the person in charge there.</p>
+  </div>
+  <div class="a">
+    <img class="shot" src="routes.webp" width="930" height="215" loading="lazy" alt="Location Owner and Location Agent buttons on the Business page">
+    <img class="shot" style="margin-top:20px" src="agentform.webp" width="1100" height="445" loading="lazy" alt="The extra agent form fields: pictures of the installation area, and the person in charge's name, phone number and position">
+  </div>
+  <figure>
+    <div class="flow" role="img" aria-label="Flow chart. Get a Tao Bin leads to the Business page, which splits into two routes. Location owner: owner form, then the sales team. Location agent: terms, then form, then Tao Bin review. Both arrive in one structured format.">
+      <div class="all mine"><b>Get a Tao Bin</b>Homepage button</div><i class="all"></i>
+      <div class="all"><b>Business page</b>Is my space suitable? Pick a route</div><i></i><i></i>
+      <div class="mine"><b>Location owner</b>Landlords and building managers</div><div class="coo"><b>Location agent</b>Public and staff, Klang Valley</div><i></i><i></i>
+      <div><b>Owner form</b>Rent, traffic and demand</div><div><b>Terms, then form</b>Adds photos and a contact</div><i></i><i></i>
+      <div><b>Sales team</b>Filters, ranks and follows up</div><div><b>Tao Bin review</b>Then permissions, deployment and a commission from RM300</div>
+    </div>
+    <p class="key"><span style="--c:#CDE9FF">My idea</span><span style="--c:#EDF8C6">Requested by the COO</span></p>
+  </figure>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>Referrals come in with the same location details as owner enquiries, plus photos and a contact, so both kinds of lead can be judged the same way.</p></div></div>
+</article>
+
+<article class="camp">
+  <div class="a">
+    <p class="when">Find a Tao Bin, since 2023</p>
+    <h3>Make the nearest machine easy to reach</h3>
+  </div>
+  <div class="a"><p>The page shows each customer the machines nearest to them. The map itself is a Wix plugin the company subscribes to. I built the page around it, and I keep its locations up to date.</p></div>
+  <div class="slots map">
+    <figure class="drawn"><img src="mappage.webp" loading="lazy" alt="Find a Tao Bin page: city tabs, a map of machines around Kuala Lumpur, and a list with distances and Directions buttons">
+      <span class="pin" style="left:16.500%;top:17%">1</span><span class="pin" style="left:91%;top:28.500%">2</span><span class="pin" style="left:74.200%;top:41.500%">3</span></figure>
+    <ol class="goals">
+      <li><span class="pin" aria-hidden="true">1</span><div><h3>Pick a city</h3><p>Kuala Lumpur, Penang or Johor Bahru.</p></div></li>
+      <li><span class="pin" aria-hidden="true">2</span><div><h3>Start from here</h3><p>Search an address or use your location. The list shows how far each machine is.</p></div></li>
+      <li><span class="pin" aria-hidden="true">3</span><div><h3>Go</h3><p>Directions are one tap away.</p></div></li>
+    </ol>
+  </div>
+  <figure class="a5"><img class="handset" src="map-phone.webp" width="487" height="1251" loading="lazy" alt="The map page on a phone, searched for Petaling Jaya: the map on top, then a list with distances. The first machine is marked Private."></figure>
+  <div class="b7"><h3 style="font-size:30px">Can I walk in?</h3>
+    <div class="text"><p>On a phone, the list sits under the map with the nearest machine first. In this search for Petaling Jaya, two machines are both 0.2 km away.</p>
+    <p>The first is tagged "Private", because it sits inside closed premises. The second is in a lobby. That one small word can save someone a wasted trip.</p></div></div>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>A curious customer can find a machine nearby, and know whether they can walk up to it before they set off.</p>
+    <div class="nums"><div><b>~50,000</b><span>visits</span></div><div><b>~33,000</b><span>unique visitors</span></div><div><b>3rd</b><span>most visited page, after the homepage and the menu</span></div></div>
+    <p class="cap">From Wix's traffic report, May 2023 to November 2026.</p></div></div>
+</article>
+</div>
+
+<section class="wrap sec">
+  <h2>What I learned</h2>
+  <ul class="out">
+    <li><h3>Give each audience its own door</h3><p>Customers and partners want different things. Splitting the homepage made room to design for each, and later to split partners into owners and agents.</p></li>
+    <li><h3>Structure helps the people downstream</h3><p>A few good questions up front gave sales details they could compare, in place of phone calls.</p></li>
+    <li><h3>Being findable matters as much as buzz</h3><p>Attention is wasted if people can't find a machine. That is why I keep the map current every month.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>What I'd do next</h2>
+  <ul class="out">
+    <li><h3>Follow each enquiry to a machine</h3><p>I'd track which enquiries turn into machines. That would show which answers on the form point to a good location, and which questions we could drop.</p></li>
+    <li><h3>Give Rewards the same treatment</h3><p>Rewards joined the homepage in 2026 as a third button. I'd use the same method: find the need, design the path, then measure it.</p></li>
+  </ul>
+</section>
+
+<footer class="end"><div class="wrap">
+  <a href="#payment-and-sms">Next case study<strong>Payment and SMS</strong></a>
+  <p>Emir Shauqey<br>Background in architecture</p>
+  <p>Based in Selangor<br><a href="#about">About and CV</a><br><a href="https://www.linkedin.com/in/emir-shauqey-nor-hisham-49a881218/">LinkedIn</a></p>
+</div></footer>
+</div>
+
+<!-- ===== CASE STUDY 3: PAYMENT AND SMS ===== -->
+<style>
+/* same layout as case studies 1 and 2; only the three gradient colours change */
+.cs.care{--x:#A595FF;--y:#FFA3D3;--z:#93D8FF;--tint:#E7E1FF}
+.care .cond{font:700 21px/1.2 "Plex Cond","Arial Narrow",sans-serif;color:var(--ink)}
+
+/* hero: a drawn phone showing the real SMS text */
+.care .hero figure{display:flex;flex-direction:column}
+.care .stage{flex:1;grid-template-columns:minmax(0,300px) minmax(110px,180px);padding:40px 24px 0;overflow:hidden;align-items:end}
+.care .phone{position:relative;width:300px;max-width:100%;height:432px;border:9px solid var(--ink);border-bottom:0;border-radius:40px 40px 0 0;background:#FBFBFD;box-shadow:0 12px 34px rgba(90,63,208,.3);overflow:hidden}
+.care .phone::before{content:"";position:absolute;left:50%;top:9px;width:70px;height:18px;margin-left:-35px;border-radius:9px;background:var(--ink)}
+.care .bar{height:88px;padding-top:36px;background:#F0F0F4;border-bottom:1px solid #DFDFE6;display:grid;justify-items:center}
+.care .bar svg{width:40px;height:40px}
+.care .sms{margin:18px 24px 0 14px;padding:12px 15px 13px;border-radius:18px 18px 18px 5px;background:#E6E6EC;font-size:16px;line-height:1.42;transform-origin:0 100%;animation:arrive .5s .7s cubic-bezier(.2,1.4,.4,1) backwards}
+.care .bar{animation:buzz .4s .3s linear}
+.care .notes{align-self:stretch}
+.care .ptr{margin-top:3px;z-index:1}
+.care .say .sub{font-size:clamp(37px,4.7vw,57px)}
+
+/* who sits between whom, and how a payment travels */
+.care .box{border:1px solid var(--ink);border-radius:6px;padding:14px 16px;background:var(--base);color:var(--quiet);font-size:16px;line-height:1.4}
+.care .box b{display:block;font:700 21px/1.2 "Plex Cond","Arial Narrow",sans-serif;color:var(--ink);margin-bottom:2px}
+.care .hot{background:var(--tint)}
+.care .dash{border-style:dashed}
+.care .mid3{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr)}
+.care .mid3 i{padding:0 5px;background:var(--tip-l) left center/10px 10px no-repeat content-box,var(--tip-r) right center/10px 10px no-repeat content-box,var(--bar-x) center/calc(100% - 18px) 10px no-repeat content-box}
+.care .down{display:block;height:36px;padding:4px 0;background:var(--arrow-down)}
+.care .pays{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.care .pays li{display:grid;place-items:center;text-align:center;padding:14px 8px}
+.care .pays b{margin:0}
+.care .vendors{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+
+/* the incident, along one line of time */
+.care .day{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:34px;border-top:2px solid var(--ink)}
+.care .day li{position:relative;padding-top:20px;font-size:16px;line-height:1.5}
+.care .day li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.care .day li:first-child::before{background:var(--y);box-shadow:0 0 0 2px var(--ink)}
+.care .day b{display:block;margin-bottom:4px}
+.care .camp h3.sm{font-size:28px;margin:0 0 12px}
+
+/* the order at the machine, then the three routes */
+.care .walk{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px}
+.care .walk li{position:relative}
+.care .walk li:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 6px);top:50%;width:26px;height:10px;margin-top:-5px;background:var(--arrow-right)}
+.care .turn{position:relative;padding-top:30px}
+/* down from Countdown, then left into "drink fails": head, line across, line down */
+.care .turn::before{content:"";position:absolute;top:0;bottom:calc((100% - 30px)/2 - 5px);left:calc(50% + 219px);right:calc((100% - 144px)/10 - 1px);background:var(--tip-l) left bottom/10px 10px no-repeat,var(--bar-x) right bottom/calc(100% - 9px) 10px no-repeat,linear-gradient(var(--ink),var(--ink)) right top/2px calc(100% - 5px) no-repeat}
+.care .fails{margin:0 auto;width:min(100%,430px);text-align:center;background:#FFE1F0}
+.care .routes{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:58px}
+/* one line across, three arrows down; the middle one runs unbroken from "drink fails" to its box */
+.care .routes::before{content:"";position:absolute}
+.care .routes::after{content:"";position:absolute;top:26px;left:calc((100% - 48px)/6 - 1px);right:calc((100% - 48px)/6 - 1px);height:2px;background:var(--ink)}
+.care .routes li{position:relative;padding:18px 20px 20px}
+.care .routes li::before{content:"";position:absolute;left:50%;top:-33px;width:10px;height:28px;margin-left:-5px;background:var(--arrow-down)}
+.care .routes li:nth-child(2)::before{top:-59px;height:54px}
+.care .routes b{font-size:30px;margin:4px 0 6px}
+
+/* the shell card, then a coupon */
+.care .earn{padding:44px 36px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:36px}
+.care .earn .cond{font-size:26px}
+.care .earn p{line-height:1.35}
+.care .card{display:block;width:min(100%,480px);height:auto;margin:0 auto;background:#fff}
+.care .card .got1{--o:#1E1210;--u:#3B2320;--b:#70504A;--p:#5B3E39}
+.care .card .wait1{--o:#C9C7CD;--u:#DAD8DE;--b:#FBFBFC;--p:#F0EFF3}
+.care .card text{font:700 21px "Plex Cond","Arial Narrow",sans-serif;text-anchor:middle;fill:var(--ink)}
+.care .card .new{fill:#fff}.care .card .free{font-size:17px}
+.care .card .star,.care .card .heart{fill:#D2544A}.care .card .heart{stroke:#fff;stroke-width:2}
+.care .card .dot{fill:#fff;stroke:#5C5358;stroke-width:1.5}
+.care .card .cup{fill:#fff;stroke:#D9A9A6;stroke-width:1.5}.care .card .tea{fill:#F6D5D2}
+.care .taps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:36px;align-items:center}
+.care .coupon{position:relative;padding:20px 26px;border:1.5px dashed var(--ink);border-radius:8px;background:var(--base);text-align:center}
+
+/* outcome: space for real customer feedback */
+.care .res .got{max-width:none}
+.care .res .got>p{max-width:64ch}
+.care .proof{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px;align-items:start}
+.care .proof img{width:100%;border-radius:6px;box-shadow:0 0 0 1px rgba(34,34,30,.13),0 10px 26px rgba(90,63,208,.16)}
+.care .proof li{font-size:16px;line-height:1.5}
+.care .proof .cond{display:block;margin:14px 0 2px}
+.care .got .cap{font-size:15px;margin-top:20px}
+
+@media(max-width:860px){
+  .care .stage{padding:32px 18px 0}
+  .care .walk .box{padding-inline:11px}
+  .care .earn{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:24px;padding:32px 18px}
+}
+@media(max-width:760px){
+  .care .walk{grid-template-columns:minmax(0,1fr);gap:32px;max-width:430px;margin:0 auto}
+  .care .walk li:not(:last-child)::after{left:50%;top:calc(100% + 9px);margin:0 0 0 -5px;width:10px;height:14px;top:calc(100% + 9px);background:var(--arrow-down)}
+  .care .walk .box{padding:11px 16px}
+  .care .routes{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:36px;max-width:430px;margin:0 auto}
+  .care .turn{padding-top:36px}
+  .care .turn::before,.care .routes::before{top:4px;bottom:auto;left:0;right:0;height:28px;background:var(--arrow-down)}
+  .care .routes::after,.care .routes li::before{display:none}
+  .care .day{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink)}
+  .care .day li{padding:0 0 22px 22px}
+  .care .day li:last-child{padding-bottom:0}
+  .care .day li::before{left:-7px;top:7px}
+  .care .proof{grid-template-columns:minmax(0,1fr);max-width:360px}
+}
+@media(max-width:620px),(min-width:861px) and (max-width:1100px){
+  /* narrow spaces: the notes sit above the drawn phone, where they are big enough to read */
+  .care .stage{grid-template-columns:minmax(0,300px);gap:22px;padding-top:24px}
+  .care .notes{order:-1;display:grid;gap:8px;text-align:center}
+  .care .stage .note{position:static;font-size:18px}
+  .care .stage .note::before,.care .ptr{display:none}
+  .care .phone{height:310px}
+}
+@media(max-width:620px){
+  .care .mid3{grid-template-columns:minmax(0,1fr)}
+  .care .mid3 i{height:44px;padding:5px 0;background:var(--tip-u) center top/10px 10px no-repeat content-box,var(--tip-d) center bottom/10px 10px no-repeat content-box,var(--bar-y) center/10px calc(100% - 18px) no-repeat content-box}
+  .care .pays li{padding:12px 4px}
+  .care .pays b{font-size:18px}
+  .care .taps{grid-template-columns:minmax(0,1fr);gap:20px}
+  .care .taps img{width:min(100%,220px)}
+}
+</style>
+<div class="cs care" id="study-pay" hidden>
+<nav class="wrap top" aria-label="Back"><a href="#projects"><i class="arw back" aria-hidden="true"></i>All projects</a></nav>
+<header class="wrap hero">
+  <div class="say">
+    <h1>Payment and SMS</h1>
+    <p class="sub">Keeping the promise after you pay</p>
+    <p>Every Tao Bin order is a promise: you pay, and a drink comes out. I work on what keeps that promise: how people pay, what happens when a drink fails, and what rewards them for coming back.</p>
+  </div>
+  <figure>
+    <div class="wash stage">
+      <div class="phone">
+        <div class="bar"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="19" fill="#A9A7B8"/><path d="M10 13.500a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7.500a3 3 0 0 1-3 3h-6.500l-5 4v-4h-.5a3 3 0 0 1-3-3z" fill="#fff"/></svg></div>
+        <div class="sms">RM0 TaoBinMalaysia: Oops! Sorry for the failed drink. Please use this code C1••••0A for a replacement drink. <span style="white-space:nowrap">EXP 18/12/25</span></div>
+        <span class="ptr" style="width:30px;top:108px"></span><span class="ptr" style="width:42px;top:195px"></span>
+      </div>
+      <div class="notes">
+        <p class="note" style="top:108px">Sends itself, usually within the first minute</p>
+        <p class="note" style="top:195px">A code for a new drink, without having to ask</p>
+      </div>
+    </div>
+    <figcaption>The real SMS wording, redrawn here with the code hidden.</figcaption>
+  </figure>
+</header>
+
+<div class="wrap">
+  <section class="brief" aria-label="The case study in short">
+    <div><h2>Problem</h2><p>Customers pay before they see a drink, at a machine with no staff. If something fails, nobody is standing there to put it right.</p></div>
+    <div><h2>What I did</h2><p>Set up three ways to pay with a backup vendor, and planned what happens after a failed drink. One optional phone number unlocks both the help and the rewards.</p></div>
+    <div><h2>Result</h2><p>Payment, recovery and rewards run on all 300 machines. Customers who leave a number get a replacement coupon by SMS, usually within the first minute.</p></div>
+  </section>
+  <div class="facts"><span>Role <b>Journey design and vendor coordination</b></span><span>Since <b>2023</b></span><span>Scale <b>300 machines, three ways to pay</b></span><span>Vendors <b>Finexus, Coherent, CM</b></span></div>
+</div>
+
+<section class="wrap sec">
+  <h2>My role</h2>
+  <ul class="out">
+    <li><h3>Customer journey</h3><p>Helped design the steps around payment and shaped the optional phone number step. Designed the failed-drink routes with the customer service manager.</p></li>
+    <li><h3>Vendors</h3><p>Sourced, bought and set up the payment terminals, and sourced the SMS provider.</p></li>
+    <li><h3>Follow-through</h3><p>Set out what we needed and how it should work, then made sure it was built that way. I'm also the main contact when payment fails.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>The problem</h2>
+  <div>
+    <div class="text">
+      <p>In a café, a wrong order is easy to fix, because someone is behind the counter. A Tao Bin machine has no counter. The customer has already paid, and the machine is all they have in front of them.</p>
+      <p>Two things can break the promise:</p>
+    </div>
+    <ol class="goals" style="margin-top:28px">
+      <li><span class="pin" aria-hidden="true">1</span><div><h3>The payment</h3><p>The vendor behind it goes down and nobody can pay, or the payment goes through and the machine never starts.</p></div></li>
+      <li><span class="pin" aria-hidden="true">2</span><div><h3>The drink</h3><p>An ingredient runs low, or the machine or its software has a fault.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Customer insight</h2>
+  <ul class="out">
+    <li><h3>Speed matters most</h3><p>Most customers stay calm when a drink fails. It is just a drink. So the best thing we can do is answer quickly, and a coupon reaches them within minutes, faster than a refund.</p></li>
+    <li><h3>The right fix depends on how they paid</h3><p>Cards first followed the same coupon route as QR. We moved them to an automatic bank refund, which needs no phone number and no message from the customer. We felt that was a better experience for card users.</p></li>
+    <li><h3>A phone number can feel private</h3><p>Some customers see their number as sensitive data. So we ask for it, but never require it.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>Process</h2>
+  <div>
+    <ol class="steps">
+      <li><h3>Need</h3><p>Start from what the customer must be able to do at the machine.</p></li>
+      <li><h3>Plan for failure</h3><p>Decide what happens when it goes wrong, before launch.</p></li>
+      <li><h3>Source</h3><p>Find the vendor, and weigh up what it offers against its rates.</p></li>
+      <li><h3>Specify</h3><p>Tell the vendor and the software team what we need, and how it should work.</p></li>
+      <li><h3>Ship</h3><p>Go live with a first version. It is never the complete one, but the business had to start.</p></li>
+      <li><h3>Refine</h3><p>Improve it in use. The card refund came this way.</p></li>
+    </ol>
+    <figure class="spec">
+      <div class="mid3">
+        <div class="box"><b>Vendors</b>Finexus and Coherent for payment, CM for SMS</div><i aria-hidden="true"></i>
+        <div class="box hot"><b>Me</b>What we need, how it should work, and whether it was done</div><i aria-hidden="true"></i>
+        <div class="box"><b>Software team</b>The technical build and the back end</div>
+      </div>
+      <figcaption>My job is to keep both sides building the same thing.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap camps"><h2>Pay, recover, come back</h2>
+<p class="text" style="margin-top:12px">Three moments in one customer's order, and what I worked on in each.</p>
+
+<!-- Part 1: payment -->
+<article class="camp">
+  <div class="b">
+    <p class="when">Payment, from day one</p>
+    <h3>Always leave a way to pay</h3>
+    <p>Customers could pay by QR from the first day. AliPay came later, for foreign customers.</p>
+    <p>Coherent was the first vendor I set up. I then sourced Finexus to bring the rates down, and it became our first choice. Coherent stayed on as the backup, so customers can still pay if Finexus fails.</p>
+  </div>
+  <figure class="m7">
+    <ul class="pays"><li class="box"><b>Bank card</b></li><li class="box"><b>DuitNow QR</b></li><li class="box"><b>AliPay</b></li></ul>
+    <i class="down" aria-hidden="true"></i>
+    <div class="vendors"><div class="box hot"><b>Finexus</b>Main vendor, handles all three</div><div class="box dash"><b>Coherent</b>Backup if Finexus fails</div></div>
+    <i class="down" aria-hidden="true"></i>
+    <div class="box" style="text-align:center"><b>Payment confirmed</b>The machine starts the drink</div>
+  </figure>
+  <figure class="a5"><div class="machine vid" style="margin:0 auto;width:min(100%,270px)"><video src="pay.mp4" poster="pay.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="A hand picks Credit Card on the payment screen, then the machine shows where to tap the card"></video></div></figure>
+  <div class="b7 taps"><div><h3 class="sm">Every way to pay, on one screen</h3>
+    <p>The customer picks DuitNow, AliPay or card. For a card, the screen then shows exactly where to tap, and a label on the machine marks the same spot.</p>
+    <p>Coupons go in on this screen too, so a replacement drink is ordered the same way as any other.</p></div>
+    <img class="art" src="tap.webp" width="400" height="499" loading="lazy" alt="Label on the machine: debit and credit card, tap here. Accepts Apple Pay, Samsung Pay, Visa and Mastercard"></div>
+  <div style="margin-top:26px">
+    <h3 class="sm">When an overnight update broke payment on every machine</h3>
+    <p class="text">After a routine software update, customers across the country could pay, but the machine never started their drink. Complaints rose fast, and some people were angry.</p>
+    <ol class="day">
+      <li><b class="cond">Overnight</b>The update goes out and the fault begins.</li>
+      <li><b class="cond">First thing in the morning</b>I spot it, and get the payment vendor and the software team on one call to find the cause.</li>
+      <li><b class="cond">By the evening</b>Fixed, after several test runs on our own machines.</li>
+      <li><b class="cond">The weeks after</b>We watch it closely and keep testing payments.</li>
+    </ol>
+  </div>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>Customers can pay by card, DuitNow QR or AliPay on all 300 machines, with a second vendor behind the first. When payment broke everywhere, it was working again by that evening.</p></div></div>
+</article>
+
+<!-- Part 2: failed drinks -->
+<article class="camp">
+  <div class="a">
+    <p class="when">Failed drinks, planned before launch</p>
+    <h3>Have an answer ready for every failed drink</h3>
+  </div>
+  <div class="a"><p>We knew the machine would not be perfect. So before launch, the customer service manager and I worked out what each customer should get when a drink fails. We have refined it over the years since. If someone still wants their money back, we refund them.</p></div>
+  <figure>
+    <ol class="walk">
+      <li class="box"><b>Choose</b>Pick and customise a drink</li>
+      <li class="box"><b>Pick payment</b>Card, QR or AliPay</li>
+      <li class="box"><b>Pay</b>Payment goes through</li>
+      <li class="box hot"><b>Phone number</b>Key it in or skip, as the drink starts</li>
+      <li class="box"><b>Countdown</b>The drink is made</li>
+    </ol>
+    <div class="turn"><div class="box fails"><b>If the drink fails</b>The route depends on how they paid</div></div>
+    <ol class="routes">
+      <li class="box hot">QR or AliPay, with a phone number<b>SMS coupon</b>Sent automatically. We aim for 5 minutes, and most arrive within the first.</li>
+      <li class="box">QR or AliPay, number skipped<b>WhatsApp</b>The customer messages our customer service line.</li>
+      <li class="box">Card<b>Bank refund</b>Automatic, within 24 hours. The bank triggers it, so there is nothing to claim.</li>
+    </ol>
+  </figure>
+  <figure class="a5"><img class="art" style="margin:0 auto;width:min(100%,340px)" src="phone-step.webp" width="760" height="1150" loading="lazy" alt="The phone number step on a real machine: a number pad with a Skip button, and a timer showing the drink is ready in 45 seconds"></figure>
+  <div class="b7"><h3 style="font-size:26px">The step it all depends on</h3><div class="text"><p>I shaped this step: after paying, the customer can key in a phone number or skip it. The drink is already being made by then, so it costs them no extra waiting.</p>
+    <p>One number covers two needs. It brings the coupon if the drink fails, and it collects their shells.</p>
+    <p>Anyone who would rather keep their number private can skip it, still get their drink, and reach us on WhatsApp if something goes wrong.</p></div></div>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>Every failed drink now has a clear route, and two of the three happen without the customer having to ask. In each of these chats, the fix had already arrived before the customer wrote to us.</p>
+    <ul class="proof">
+      <li><img src="chat-1.webp" width="720" height="840" loading="lazy" alt="WhatsApp chat: the customer sends a photo of the coupon SMS and writes: ok, SMS received, thank you"><b class="cond">SMS coupon</b>The SMS is stamped 10:06am. The customer first wrote to us at 10:09am.</li>
+      <li><img src="chat-2.webp" width="720" height="840" loading="lazy" alt="WhatsApp chat: the customer writes: I already got refund. Thanks"><b class="cond">Refund</b>They wrote in about a failed drink, but the refund had beaten them to it.</li>
+      <li><img src="chat-3.webp" width="720" height="840" loading="lazy" alt="WhatsApp chat: a payment receipt from 4:54pm marked Refunded. The customer asks: Will i get a refund pls. We reply that the statement shows it has been refunded. The customer writes: Ohh, okay"><b class="cond">Card refund</b>Paid at 4:54pm. The receipt they sent at 4:56pm already says "Refunded".</li>
+    </ul>
+    <p class="cap">Real customer chats from December 2026, cropped, with private details hidden.</p>
+  </div></div>
+</article>
+
+<!-- Part 3: rewards -->
+<article class="camp">
+  <div class="a">
+    <p class="when">SMS and rewards</p>
+    <h3>Use one phone number twice</h3>
+    <p>SMS does two jobs: it makes up for a failed drink, and it rewards customers who keep coming back. Both use the number a customer keys in after paying. Management, the customer service manager and I designed the programme together, and kept it simple: it all runs on the phone number.</p>
+  </div>
+  <div class="a"><p>Customers earn shells, our loyalty points, as they spend. They can check them on the machine, or by messaging customer service on WhatsApp.</p>
+  <p>AWS sent our SMS at first, but its rates were high, so I sourced CM to take over. CM now sends both the failed-drink coupons and the rewards.</p></div>
+  <figure><div class="wash earn">
+    <p><span class="cond">RM3 spent</span><br>earns 1 shell</p>
+    <svg class="art card" viewBox="0 0 542 368" role="img" aria-label="The shell card: 30 slots, six turtle shells collected, and a free drink in the last slot">
+      <defs><g id="shell"><path style="fill:var(--o)" d="M5.500 38.500C9 36 10.500 31 14.500 25.500 20 17.500 27 12.500 38 12.500c10.500 0 17 5 20 13 1.200 3.500 2 6 6.500 9.500-.500 2-1.500 2.500-2.200 3.500.200 8-3.300 13-10.300 16-4 2-9 3-15 3-13 0-22-3-26.500-8.500C8 46 7 42 5.500 38.500z"/><path style="fill:var(--u)" d="M61 38.500c-8-1-13.500.500-19.500 5.500-4.500 4-8 7.500-13 9.800 10 2 18.500 1 25-2.300 5-2.500 7.500-7 7.500-13z"/><path style="fill:var(--b)" d="M8 39.500c5 6 11 8.500 17.500 8.300C34 47 38 40.500 43.500 36.500c5-3.500 10.500-5 16-4.300.800 1.300 1.500 2.300 2.300 3.300-8-.800-14 .500-20.300 5.500C35 46 31 51.500 23 52.300c-5.500 0-9-1.800-11.500-4.800C9.800 45 8.800 42.500 8 39.500z"/><path style="fill:var(--p)" d="M25 20.500c3-4 7-5.700 12-5.500 3.500.200 5.500 1.500 6.500 3.800.300 2.700-1 4.700-3.500 5.700-4 1.500-8 2-12 1.500-2.500-1-3.500-3-3-5.500zM46.500 21.500c.500-1.500 2-2.300 4-2 2.700 1.500 4.300 4 5 7.500-3 1.300-5.500 1.700-8 1.200-1.500-2-1.700-4.500-1-6.700zM21.500 23.500c1.500 2.500 2.500 4 4 5.500-.500 4.500-1.800 8.500-3.500 12.500-4-.500-7-2-9-4.700 1.500-5.300 4.300-9.800 8.500-13.300zM28.500 29.500c5-.300 9.500-1.200 13.500-3l2 3.200c-5 2.500-8.500 6-11.700 9.300-2.300 2.300-4.800 4-8.300 5.500 1.800-5 3.500-9.800 4.500-15z"/></g></defs>
+      <use href="#shell" class="got1" x="22" y="16"/><use href="#shell" class="got1" x="108" y="16"/><use href="#shell" class="got1" x="194" y="16"/><use href="#shell" class="got1" x="280" y="16"/><use href="#shell" class="got1" x="366" y="16"/><use href="#shell" class="got1" x="452" y="16"/><use href="#shell" class="wait1" x="22" y="84"/><text x="57" y="129">7</text><use href="#shell" class="wait1" x="108" y="84"/><text x="143" y="129">8</text><use href="#shell" class="wait1" x="194" y="84"/><text x="229" y="129">9</text><use href="#shell" class="wait1" x="280" y="84"/><text x="315" y="129">10</text><use href="#shell" class="wait1" x="366" y="84"/><text x="401" y="129">11</text><use href="#shell" class="wait1" x="452" y="84"/><text x="487" y="129">12</text><use href="#shell" class="wait1" x="22" y="152"/><text x="57" y="197">13</text><use href="#shell" class="wait1" x="108" y="152"/><text x="143" y="197">14</text><use href="#shell" class="wait1" x="194" y="152"/><text x="229" y="197">15</text><use href="#shell" class="wait1" x="280" y="152"/><text x="315" y="197">16</text><use href="#shell" class="wait1" x="366" y="152"/><text x="401" y="197">17</text><use href="#shell" class="wait1" x="452" y="152"/><text x="487" y="197">18</text><use href="#shell" class="wait1" x="22" y="220"/><text x="57" y="265">19</text><use href="#shell" class="wait1" x="108" y="220"/><text x="143" y="265">20</text><use href="#shell" class="wait1" x="194" y="220"/><text x="229" y="265">21</text><use href="#shell" class="wait1" x="280" y="220"/><text x="315" y="265">22</text><use href="#shell" class="wait1" x="366" y="220"/><text x="401" y="265">23</text><use href="#shell" class="wait1" x="452" y="220"/><text x="487" y="265">24</text><use href="#shell" class="wait1" x="22" y="288"/><text x="57" y="333">25</text><use href="#shell" class="wait1" x="108" y="288"/><text x="143" y="333">26</text><use href="#shell" class="wait1" x="194" y="288"/><text x="229" y="333">27</text><use href="#shell" class="wait1" x="280" y="288"/><text x="315" y="333">28</text><use href="#shell" class="wait1" x="366" y="288"/><text x="401" y="333">29</text><text class="new" x="487" y="62">NEW</text><path class="star" d="M501 13q1.5 5.5 7 7q-5.5 1.5 -7 7q-1.5 -5.5 -7 -7q5.5 -1.5 7 -7z"/><path class="star" d="M494 70.5q1.0 3.5 4.5 4.5q-3.5 1.0 -4.5 4.5q-1.0 -3.5 -4.5 -4.5q3.5 -1.0 4.5 -4.5z"/><circle class="dot" cx="460" cy="32" r="3"/><circle class="dot" cx="518" cy="60" r="2.5"/><g transform="translate(452 288)"><path class="cup" d="M56 20h8q7 1 7 9 0 11-15 16"/><path class="cup" d="M9 17h47v20q0 21-23.500 21T9 37z"/><path class="tea" d="M13.500 22h38v15q0 16.500-19 16.500t-19-16.500z"/><text class="free" x="32.500" y="42">FREE</text><path class="star" d="M44 -1q1.5 5.5 7 7q-5.5 1.5 -7 7q-1.5 -5.5 -7 -7q5.5 -1.5 7 -7z"/><circle class="dot" cx="7" cy="8" r="3"/><circle class="dot" cx="9" cy="52" r="3"/><circle class="dot" cx="68" cy="33" r="3"/><path class="heart" d="M58 62l-8.500-8.500q-3.500-4 0-7 4.500-3 8.500 2 4-5 8.500-2 3.500 3 0 7z"/></g>
+    </svg>
+    <p class="coupon"><span class="cond">30 shells</span><br>a reward drink coupon, <br>sent by SMS</p>
+  </div><figcaption>The shell card on the machine, redrawn: six shells in, with the free drink waiting in the last slot.</figcaption></figure>
+  <div class="res"><div class="got"><h4>Outcome</h4><p>Rewards run on all 300 machines, with no app to download. A phone number is all a customer needs.</p></div></div>
+</article>
+</div>
+
+<section class="wrap sec">
+  <h2>What I learned</h2>
+  <ul class="out">
+    <li><h3>Plan for failure before launch</h3><p>The machine was never going to be perfect. Because the routes were ready first, a failed drink had an answer from the start.</p></li>
+    <li><h3>Keep the customer's part small</h3><p>One optional phone number drives both the help and the rewards. Everything else happens behind the screen.</p></li>
+    <li><h3>Treat cost as a design constraint</h3><p>I changed vendors twice on rates, once for payments and once for SMS, and kept the first payment vendor as the backup.</p></li>
+  </ul>
+</section>
+
+<footer class="end"><div class="wrap">
+  <a href="#machine-ui">Next case study<strong>Machine UI campaigns</strong></a>
+  <p>Emir Shauqey<br>Background in architecture</p>
+  <p>Based in Selangor<br><a href="#about">About and CV</a><br><a href="https://www.linkedin.com/in/emir-shauqey-nor-hisham-49a881218/">LinkedIn</a></p>
+</div></footer>
+</div>
+
+<!-- ===== MINI CASE STUDY: SPORTS CENTRAL (concept project) ===== -->
+<style>
+.sports-cs{--x:#63DFFF;--y:#FFDD8A;--z:#A9F0D1}
+.sports-cs .say .sub{font-size:clamp(38px,4.900vw,60px)}
+.sports-cs .duo{display:flex;justify-content:center;align-items:flex-start;gap:26px;padding:40px 24px}
+.sports-cs .app{display:block;width:100%;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(34,34,30,.13),0 14px 32px rgba(34,34,30,.18)}
+.sports-cs .duo .app{width:min(46%,228px)}
+.sports-cs .duo .app+.app{margin-top:44px}
+.sports-cs .quotes{list-style:none;margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sports-cs .quotes li{border-top:2px solid var(--ink);padding-top:12px;font-size:19px;line-height:1.45}
+.sports-cs .quotes span{display:block;margin-top:8px;color:var(--quiet);font-size:15px}
+/* before and after: first version, arrow, second version */
+.sports-cs .v1v2{display:grid;gap:14px 20px;align-items:start;margin-top:30px}
+.sports-cs .v1v2.signup{grid-template-columns:minmax(0,3.300fr) 44px minmax(0,1.350fr)}
+.sports-cs .v1v2.feed{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);max-width:600px}
+.sports-cs .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.sports-cs .v1v2 .go{height:10px;margin-top:150px;background:var(--arrow-right)}
+.sports-cs .v1v2 .app{border-radius:10px}
+.sports-cs .ver{font:700 21px/1.2 "Plex Cond",sans-serif;margin-bottom:10px}
+.sports-cs .change+.change{margin-top:64px;padding-top:56px;border-top:1px solid #CFCFC6}
+.sports-cs .change h3{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+@media(max-width:760px){.sports-cs .quotes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+  .sports-cs .duo{gap:16px;padding:28px 16px}
+  .sports-cs .v1v2.signup{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .sports-cs .v1v2.signup>div:first-child{width:100%}
+  .sports-cs .v1v2.signup .go{width:10px;height:40px;margin:4px 0;background:var(--arrow-down)}
+  .sports-cs .v1v2.signup>div:last-child{width:min(62%,230px)}
+  .sports-cs .three{gap:8px}
+  .sports-cs .feed .ver{font-size:18px;white-space:nowrap}
+  .sports-cs .v1v2.feed .go{margin-top:110px}
+  .sports-cs .v1v2.feed{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px}
+}
+</style>
+<div class="cs sports-cs" id="study-sports" hidden>
+<nav class="wrap top" aria-label="Back"><a href="#projects"><i class="arw back" aria-hidden="true"></i>All projects</a></nav>
+<header class="wrap hero">
+  <div class="say">
+    <h1>Sports Central, a concept project</h1>
+    <p class="sub">From group chat to game day</p>
+    <p>An app idea for working adults who miss playing team sports. I chose the problem myself, interviewed people who play, and redesigned the app after testing showed my first version had too many steps.</p>
+  </div>
+  <figure class="wash duo">
+    <img class="app" src="sc-v2-home.webp" width="724" height="1568" alt="Home screen with events and groups to join, each with a photo, date and time">
+    <img class="app" src="sc-v2-event.webp" width="724" height="1568" alt="Futsal event page with the date, time, venue, level, 8 of 10 players and a Join button">
+  </figure>
+</header>
+
+<div class="wrap">
+  <section class="brief" aria-label="The case study in short">
+    <div><h2>Problem</h2><p>Finding a time, a venue and enough players is a hassle. After a long day at work, going for a drink with friends is easier than playing.</p></div>
+    <div><h2>What I did</h2><p>Turned each pain point from the interviews into a feature, then tested a prototype with peers and UI/UX designers.</p></div>
+    <div><h2>Result</h2><p>Testers said the first version had steps it didn't need. In the second, sign-up went from three screens to one. Later feedback led to a third version of the event screen, with text people can read. As a concept, it was never launched.</p></div>
+  </section>
+  <div class="facts"><span>Type <b>Self-initiated concept</b></span><span>Role <b>Research, UX and UI design</b></span><span>When <b>June to August 2022, version 3 in December 2026</b></span><span>Tools <b>Figma, Illustrator</b></span></div>
+</div>
+
+<section class="wrap sec">
+  <h2>The problem</h2>
+  <div>
+    <p class="text">I interviewed five people about how they get a game together. Most used WhatsApp or Google Forms to gather players. The hard parts were the venue and the players themselves:</p>
+    <ul class="quotes">
+      <li>“Finding a place that's available for the specific time that we want to play”<span>Interviewee 4</span></li>
+      <li>“The process of booking a venue is a hassle and time consuming”<span>Interviewee 1</span></li>
+      <li>“Finding the same level of players for my team and not having enough participants”<span>Interviewee 3</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>From pain point to feature</h2>
+  <ul class="out">
+    <li><h3>Finding the right time</h3><p>The home screen lists games that already have a date and time. Pick one that fits your week and join.</p></li>
+    <li><h3>Finding a free venue</h3><p>One player had to call venues one by one to ask what was free. Here you pick the venue while creating the event. The idea is to link it to the venue's own bookings.</p></li>
+    <li><h3>Finding enough players</h3><p>Each event shows its level and how many places are filled. Groups and chat connect people who like the same sport.</p></li>
+    <li><h3>The hassle of it all</h3><p>Joining and organising both happen in one app. This is the one my first version got wrong.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>What testing changed</h2>
+  <div>
+    <p class="text">I shared the first prototype with peers whose schedules were like my target user's, and with UI/UX designers I reached through LinkedIn. They found the journey redundant. An app meant to remove hassle was adding some of its own.</p>
+
+    <article class="change" style="margin-top:48px">
+      <h3>Three sign-up screens became one</h3>
+      <p class="text">Testers said sign-up asked for too much. I kept only the account details. Choosing your sports moved to a button on the home screen, so it no longer stands between you and the first game.</p>
+      <div class="v1v2 signup">
+        <div><p class="ver">First version</p><div class="three">
+          <img class="app" loading="lazy" src="sc-v1-details.webp" width="361" height="1061" alt="Screen 1: name, email, gender, date of birth, location on a map and password">
+          <img class="app" loading="lazy" src="sc-v1-sports.webp" width="361" height="784" alt="Screen 2: a grid of nine sports to choose from">
+          <img class="app" loading="lazy" src="sc-v1-level.webp" width="360" height="945" alt="Screen 3: beginner, intermediate or advanced for each of the nine sports">
+        </div></div>
+        <span class="go" aria-hidden="true"></span>
+        <div><p class="ver">Second version</p><img class="app" loading="lazy" src="sc-v2-signup.webp" width="724" height="1568" alt="One sign-up screen: name, email, date of birth, city, postcode and password"></div>
+      </div>
+    </article>
+
+    <article class="change">
+      <h3>A home screen that shows more and explains itself</h3>
+      <p class="text">Testers found the cards too big and spaced out, and couldn't tell which icons were buttons. The second version fits events and groups on one screen, and every icon in the bottom bar has a name.</p>
+      <div class="v1v2 feed">
+        <div><p class="ver">First version</p><img class="app" loading="lazy" src="sc-v1-home.webp" width="360" height="772" alt="First home screen: two large event cards and five icons without names"></div>
+        <span class="go" aria-hidden="true"></span>
+        <div><p class="ver">Second version</p><img class="app" loading="lazy" src="sc-v2-home.webp" width="724" height="1568" alt="Second home screen: two events and two groups, with Home, Create, Inbox and Profile named in the bottom bar"></div>
+      </div>
+    </article>
+
+    <div class="got" style="margin-top:56px"><h4>Feedback on the second version</h4><p>The flow and the user journey were better. The bright blue was the main problem: it made the text hard to read, and I agree.</p></div>
+
+    <article class="change" style="margin-top:64px;padding-top:56px;border-top:1px solid #CFCFC6">
+      <h3>A third version you can read at a glance</h3>
+      <p class="text">I came back to the event screen in 2026. The text is now dark, and the bright blue is only a background. Orange marks the two things that matter most: joining, and how many places are left. The time, the venue and the players sit together, because those were the problems people told me about.</p>
+      <div class="v1v2 feed">
+        <div><p class="ver">Second version</p><img class="app" loading="lazy" src="sc-v2-event.webp" width="724" height="1568" alt="Second event screen: pale blue text on white, and a bright blue Join button"></div>
+        <span class="go" aria-hidden="true"></span>
+        <div><p class="ver">Third version</p><img class="app" loading="lazy" src="sc-v3-event.webp" width="750" height="1624" alt="Third event screen: dark text, time, venue and players in one list, an orange label saying 2 places left and an orange Join this game button"></div>
+      </div>
+      <p class="cap">The old blue on white had a contrast of about 1.6 to 1. Every piece of text in the third version is at least 5.7 to 1. The accessibility guideline (WCAG AA) asks for 4.5 to 1.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>What I'd do next</h2>
+  <ul class="out">
+    <li><h3>Carry it through the app</h3><p>The third version is one screen so far. The other screens need the same dark text and the same single accent colour.</p></li>
+    <li><h3>Test it with people who play</h3><p>The contrast is measured, but nobody has tried the new screen yet. I'd ask players to find a game and join it, and watch where they stop.</p></li>
+  </ul>
+</section>
+
+<footer class="end"><div class="wrap">
+  <a href="#website-and-funnel">See the full case studies<strong>Website and funnel</strong></a>
+  <p>Emir Shauqey<br>Background in architecture</p>
+  <p>Based in Selangor<br><a href="#about">About and CV</a><br><a href="https://www.linkedin.com/in/emir-shauqey-nor-hisham-49a881218/">LinkedIn</a></p>
+</div></footer>
+</div>
+
+
+<!-- ===== ABOUT AND CV ===== -->
+<style>
+/* Same building blocks as the case studies (.cs). No gradient here: About and CV stay on the plain base. */
+.about .say .sub{font-size:clamp(40px,5vw,62px)}
+.about .reach{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:22px}
+.about .reach a{padding:10px 0}
+/* The path drawing. Each row sets two numbers: --a = months after January 2018, --n = how many months long.
+   The drawing covers 108 months (2018 to 2026), so everything lands to scale. */
+.about .path{align-self:center;padding:8px 0}
+.about .path ol{list-style:none;margin:0;padding:6px 0 18px;border-bottom:1px solid var(--ink);
+  background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/9))}
+.about .path li{margin-left:calc(var(--a)/108*100%);padding-top:14px}
+.about .path b{display:block;font:700 19px/1.2 "Plex Cond","Arial Narrow",sans-serif}
+.about .path li span{display:block;color:var(--quiet);font-size:14px;line-height:1.35}
+.about .path b,.about .path li span{padding-left:7px}
+/* the illustration stands just above the year line, centred on 2018 to 2020 (the empty third of the drawing) */
+.about .chart{position:relative}
+.about .chart img{position:absolute;left:16.67%;bottom:10px;width:auto;height:300px;transform:translateX(-50%)}
+/* bar colours: work is orange, study is blue (both from the case study covers) */
+.about .path i{display:block;height:14px;margin-top:7px;border-radius:3px;
+  width:calc(var(--n)/(108 - var(--a))*100%);background:#FF9A62}
+.about .path .study i{background:#62BEFF}
+/* the current job ends in a point, because it is still going */
+.about .path .now i{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.about .years{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));color:var(--quiet);font-size:13px;padding-top:5px}
+/* legend for the bar colours */
+.about .legend{display:flex;gap:22px}
+.about .legend span{display:flex;align-items:center;gap:8px}
+.about .legend span::before{content:"";width:22px;height:12px;border-radius:3px;background:#FF9A62}
+.about .legend .k-study::before{background:#62BEFF}
+/* CV */
+#cv{scroll-margin-top:calc(var(--head) + 32px)}
+.about .cvhead{margin-top:104px;padding-top:22px;border-top:2px solid var(--ink)}
+.about .cvhead h2{font-size:clamp(40px,5vw,62px)}
+.about .cvhead + .sec{margin-top:36px}
+.about .job + .job{margin-top:44px}
+.about .job>h3{font-size:26px}
+.about .job .at{color:var(--quiet)}
+.about .job ul{margin-top:14px}
+.about .out .cap{margin-top:2px}
+.about .out a{display:inline-block;margin-top:6px;padding:6px 0}
+@media(max-width:860px){.about .cvhead{margin-top:72px}}
+</style>
+<div class="cs about" id="about-page" hidden>
+<nav class="wrap top" aria-label="Back"><a href="#projects"><i class="arw back" aria-hidden="true"></i>All projects</a></nav>
+<header class="wrap hero">
+  <div class="say">
+    <h1>About Emir Shauqey</h1>
+    <p class="sub">Trained to plan spaces, now planning journeys</p>
+    <p>I studied architecture, and took courses in UX and web development while working as a freelance designer. In March 2023 I joined Tao Bin Malaysia when it was just starting out.</p>
+    <p>Today I'm its Creative Designer &amp; IT Specialist. I design the website and the campaign screens on 300 drinks machines, and co-designed what happens when a drink fails.</p>
+    <div class="reach"><a href="#cv">Go to CV</a><a href="mailto:emirshauqeynorhisham@gmail.com">Email me</a><a href="https://www.linkedin.com/in/emir-shauqey-nor-hisham-49a881218/">LinkedIn</a></div>
+  </div>
+  <figure class="path">
+    <div class="chart">
+    <ol>
+      <li class="study" style="--a:0;--n:48"><b>Architecture, Taylor's University</b><span>2018 to 2021</span><i></i></li>
+      <li class="study" style="--a:36;--n:12"><b>UX and web courses</b><span>2021</span><i></i></li>
+      <li style="--a:38;--n:22"><b>Freelance designer</b><span>March 2021 to December 2022</span><i></i></li>
+      <li style="--a:60;--n:3"><b>Web design and sales, DG1</b><span>January to March 2023</span><i></i></li>
+      <li class="now" style="--a:62;--n:46"><b>Tao Bin Malaysia</b><span>March 2023 to now</span><i></i></li>
+    </ol>
+    <img src="emir.webp" width="279" height="900" alt="Illustration of Emir in glasses and a dark shirt, sketching in a notebook">
+    </div>
+    <div class="years" aria-hidden="true"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    <figcaption class="legend"><span class="k-study">Study</span><span class="k-work">Work</span></figcaption>
+  </figure>
+</header>
+
+<section class="wrap sec">
+  <h2>How I work</h2>
+  <ul class="out">
+    <li><h3>Fix the cause, not each call</h3><div><p>Landlords kept ringing our admin line about hosting a machine, because the homepage gave them no clear way to ask. I built that way in, with a form that gives the sales team details they can compare.</p><a href="#website-and-funnel">Website and funnel</a></div></li>
+    <li><h3>Stay until it works</h3><div><p>An overnight software update once broke payment on every machine. I got the payment vendor and the software team on a call that morning, and stayed on it until payment worked again that evening.</p><a href="#payment-and-sms">Payment and SMS</a></div></li>
+    <li><h3>Watch before designing</h3><div><p>I often watch customers at a machine, or try a screen with someone. I noticed that the first slot on the menu gets tapped most, so that is where I put the campaigns with stock to clear.</p><a href="#machine-ui">Machine UI campaigns</a></div></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>What I want next</h2>
+  <div class="text"><p>Working at a start-up taught me to look after the whole problem: the screen, the payment behind it, and the customer when something fails.</p><p>Next I want to bring that to a product design or UI/UX team, with bigger products, other designers to learn from, and time to test ideas with users before they launch.</p></div>
+</section>
+
+<div class="wrap" id="cv"><div class="cvhead"><h2>CV</h2></div></div>
+
+<section class="wrap sec">
+  <h2>Experience</h2>
+  <div>
+    <article class="job">
+      <h3>Creative Designer &amp; IT Specialist</h3>
+      <p class="at">Tao Bin Malaysia, August 2023 to now. Joined as UI/UX Graphic Designer in March 2023.</p>
+      <ul class="out">
+        <li><h3>Website</h3><p>Designed it in Figma, built it in Wix and keep it updated. The machine map has had about 50,000 visits since 2023, and the form for hosting a machine gets 30 to 50 enquiries a month.</p></li>
+        <li><h3>Payment and recovery</h3><p>Sourced and set up the payment terminals with two vendors, now on all 300 machines. Designed the failed-drink routes with the customer service manager: a coupon by SMS, or an automatic refund for cards.</p></li>
+        <li><h3>Machine screens</h3><p>Plan campaigns with my brand manager, then design and animate them: 16 since August 2024. One cleared an entire forecast surplus of jasmine stock, so none went to waste. Created the spec the software team follows to load each campaign.</p></li>
+        <li><h3>Sales data</h3><p>Report daily sales to management and help turn them into decisions: which machines to recall and which to prioritise. Flag machines with no sales, and the periods that sell best and worst.</p></li>
+        <li><h3>Brand</h3><p>Social media content and ads, flyers, banners and signage.</p></li>
+        <li><h3>Operations</h3><p>Manage the SIM cards that connect the machines and their MPOS payment devices, and keep the machine listings up to date. Cover customer service when the manager is away.</p></li>
+      </ul>
+    </article>
+    <article class="job">
+      <h3>Technical Sales Executive and Web Designer</h3>
+      <p class="at">DG1, January to March 2023</p>
+      <ul class="out"><li><h3>Client websites</h3><p>Looked into what small businesses needed, then designed websites for clients and sales pitches, with wireframes and user flows.</p></li></ul>
+    </article>
+    <article class="job">
+      <h3>Freelance Designer</h3>
+      <p class="at">Kelab Belia Prihatin and Infusion Marketing Agency, March 2021 to December 2022</p>
+      <ul class="out">
+        <li><h3>Media coverage</h3><p>Coordinated and directed content for a 2022 general election campaign.</p></li>
+        <li><h3>Personal branding</h3><p>Built the visual identity clients used in public, including photo editing.</p></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Education</h2>
+  <ul class="out">
+    <li><h3>Taylor's University</h3><div><p>Bachelor of Science (Hons) Architecture</p><p class="cap">With Foundation in Natural and Built Environments, 2018 to 2021</p></div></li>
+    <li><h3>Udemy courses</h3><div><p>User Experience Design Essentials, and The Web Developer Bootcamp</p><p class="cap">2021</p></div></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <h2>Skills</h2>
+  <ul class="out">
+    <li><h3>Product and UI/UX design</h3><p>Customer journeys, user flows, wireframes, UI design, and planning for when things go wrong</p></li>
+    <li><h3>Research</h3><p>Observing customers at the machines, testing screens with users</p></li>
+    <li><h3>Working with other teams</h3><p>Writing specs for the software team, and coordinating payment and SMS vendors</p></li>
+    <li><h3>Data</h3><p>Daily sales reporting in Excel, tracking machine performance and the best and worst sales periods</p></li>
+    <li><h3>Visual design</h3><p>Motion graphics, branding and illustration. I drew the Haunted Black zombie for our Halloween campaign.</p></li>
+    <li><h3>Video</h3><div><p>Editing and colour grading. Outside work I film and grade car videos.</p><a href="https://www.instagram.com/a.sapnobu_zn6/">Hobby Instagram</a></div></li>
+    <li><h3>Tools</h3><p>Design: Figma, Wix, Illustrator, Photoshop, Adobe XD<br>Motion and video: After Effects, Premiere Pro, DaVinci Resolve<br>Office: Microsoft 365, Google Workspace<br>Code: basic HTML and CSS</p></li>
+    <li><h3>Working with AI</h3><p>Adobe Firefly for short campaign clips, and for photos that I finish in Photoshop. Claude to plan and build this site. I set the direction, check the facts and make the final call.</p></li>
+    <li><h3>Languages</h3><p>Fluent in English and Bahasa Melayu</p></li>
+  </ul>
+</section>
+
+<footer class="end"><div class="wrap">
+  <a href="mailto:emirshauqeynorhisham@gmail.com">Get in touch<strong>Email me</strong></a>
+  <p>Emir Shauqey<br>Background in architecture</p>
+  <p>Based in Selangor<br><a href="https://www.linkedin.com/in/emir-shauqey-nor-hisham-49a881218/">LinkedIn</a><br><a href="https://www.instagram.com/a.sapnobu_zn6/">Instagram</a><br><span class="addr">emirshauqeynorhisham<wbr>@gmail.com</span></p>
+</div></footer>
+</div>
+
+
+<script>{
+// Four more 2026 campaigns and the first two of 2027: file, name, month, type
+const six=[['ovaltine','Ovaltine','February','launch and promo'],['apple','Apple','June','launch'],['oatmilk','Oat Milk','September','launch'],['pepsi','Pepsi RM2.50','October','clear'],['matcha','Matcha Madness','January 2027','launch'],['yuzu','Yuzu The Luck!','January 2027','seasonal']];
+document.getElementById('six').innerHTML=six.map(([f,n,m,t])=>`<button type="button" aria-pressed="false"><img src="${f}.webp" width="484" height="616" loading="lazy" alt=""><b>${n}</b>${m}, ${t}</button>`).join('');
+
+// Draw the ten cups
+for(const el of document.querySelectorAll('.cups'))
+  el.innerHTML=`<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M5 13h30l-4 36a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="${el.dataset.c}" stroke="#22221E" stroke-width="1.500"/><path d="M2 8h36v5H2zM7 2h26l2 6H5z" fill="#FFFEF6" stroke="#22221E" stroke-width="1.500" stroke-linejoin="round"/></svg>`.repeat(el.dataset.n);
+
+// Clips play only while on screen, and each has a pause button
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// If the browser blocks autoplay (an iPhone in Low Power Mode does), show the play button instead
+const play=v=>v.play().catch(e=>{if(e.name==='NotAllowedError'){v.held=true;v.show()}});
+const watch=new IntersectionObserver(es=>{for(const e of es){const v=e.target;v.seen=e.isIntersecting;e.isIntersecting&&!v.held?play(v):v.pause()}},{threshold:.35});
+for(const box of document.querySelectorAll('.vid')){
+  const v=box.querySelector('video'),b=document.createElement('button');
+  v.held=calm;
+  b.innerHTML='<svg class="pause" viewBox="0 0 16 16"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M3 1l11 7-11 7z"/></svg>';
+  const show=()=>{box.classList.toggle('off',v.held);b.setAttribute('aria-label',(v.held?'Play: ':'Pause: ')+(v.getAttribute('aria-label')||'banner'))};v.show=show;
+  if(calm&&v.src.includes('/b-')){v.removeAttribute('poster');v.src+='#t=7';v.preload='metadata'}   // still, but on a finished frame
+  b.onclick=()=>{v.held=!v.held;v.held?v.pause():play(v);show()};
+  show();box.append(b);watch.observe(v);
+}
+
+// One player that runs through several banners in turn
+function reel(box,names,mark){
+  const v=box.querySelector('video');let at=0;
+  const load=i=>{at=i;if(v.held){v.removeAttribute('poster');v.preload='metadata'}else v.poster=`b-${names[i]}.webp`;v.src=`b-${names[i]}.mp4${v.held?'#t=7':''}`;mark(i);if(v.seen&&!v.held)play(v)};
+  v.addEventListener('ended',()=>load((at+1)%names.length));
+  load(0);
+  return i=>{v.loop=true;v.held=false;v.seen=true;v.show();load(i)};   // a picked banner always plays, and repeats
+}
+const pins=[...document.querySelectorAll('#study-ui .slots .pin')];
+reel(document.getElementById('april'),['plum','vanilla','tumbler'],i=>pins.forEach((p,k)=>p.classList.toggle('now',k%3===i)));
+const tiles=[...document.querySelectorAll('#six button')], reelBox=document.getElementById('reel');
+const pick=reel(reelBox,six.map(c=>c[0]),i=>{tiles.forEach((t,k)=>t.setAttribute('aria-pressed',k===i));reelBox.querySelector('video').setAttribute('aria-label',six[i][1]+' top banner');reelBox.querySelector('video').show()});
+tiles.forEach((t,i)=>t.onclick=()=>pick(i));
+}</script>
+<script>{
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cards=[...document.querySelectorAll('.card')], hold=[4200,3600,5200,3600]; // how long each cover plays, in ms, in page order
+const on=c=>{c.classList.add('on');const v=c.querySelector('video');if(v&&!calm){v.currentTime=1.7;v.play().then(()=>c.classList.contains('on')&&c.classList.add('playing')).catch(()=>{})}};
+const off=c=>{c.classList.remove('on','playing');c.querySelector('video')?.pause()};
+
+// Mouse: play on hover. Keyboard: play on focus.
+for(const c of cards){
+  if(mouse){c.addEventListener('mouseenter',()=>on(c));c.addEventListener('mouseleave',()=>off(c));
+    c.addEventListener('focus',()=>c.matches(':focus-visible')&&on(c));c.addEventListener('blur',()=>off(c))}
+}
+
+// Touch: no hover, so the covers play by themselves.
+let timers=[], now=null, last=-1;
+const seen=new Set(), later=(f,ms)=>timers.push(setTimeout(f,ms));
+const stop=()=>{timers.forEach(clearTimeout);timers=[];cards.forEach(off);now=null};
+function next(){               // one visible cover at a time, in order
+  if(now!==null)return;
+  for(let k=1;k<=cards.length;k++){const i=(last+k)%cards.length;
+    if(seen.has(cards[i])){now=last=i;on(cards[i]);later(()=>{off(cards[i]);now=null;later(next,1100)},hold[i]);return}}
+}
+function start(){stop();if(calm||mouse)return;later(next,600)}
+if(!mouse){
+  const watch=new IntersectionObserver(es=>{
+    for(const e of es)e.intersectionRatio>=.6?seen.add(e.target):seen.delete(e.target);
+    if(calm)return;
+    if(now!==null&&!seen.has(cards[now])){stop()}
+    if(now===null){timers.forEach(clearTimeout);timers=[];later(next,350)}
+  },{threshold:[0,.6]});
+  cards.forEach(c=>watch.observe(c));
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+}
+
+// Pages: the address ending (#machine-ui) decides which one shows. Back and forward work too.
+const home=document.querySelector('.front'), studies=[...document.querySelectorAll('.cs')], about=document.getElementById('about-page');let y=0;
+function route(){
+  const c=cards.find(c=>c.hash===location.hash&&c.hash), cv=location.hash==='#cv',
+    page=cv||location.hash==='#about'?about:document.getElementById(c?.dataset.page); // each cover names its page in data-page
+  if(page&&!home.hidden)y=scrollY;            // remember where you were on the home page
+  const back=!page&&home.hidden;
+  document.querySelector('.head .name').textContent=page?'Homepage':'Emir Shauqey'; // left side of the header
+  home.hidden=!!page;studies.forEach(s=>s.hidden=s!==page);
+  document.title=(c?c.querySelector('h2').textContent+', ':page?'About and CV, ':'')+'Emir Shauqey';
+  if(page){
+    stop();
+    cv?document.getElementById('cv').scrollIntoView():scrollTo(0,0);
+  }else if(back){scrollTo(0,y);start()}
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('hashchange',route);route();
+
+// Header: "Back to top" shows once you have scrolled a little
+const head=document.querySelector('.head'), name=head.querySelector('.name');
+const look=()=>{head.classList.toggle('moved',scrollY>8);head.classList.toggle('down',scrollY>300)}; // shadow first, then the button
+addEventListener('scroll',look,{passive:true});look();
+const top0=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});
+head.querySelector('button').onclick=()=>{top0();name.focus({preventScroll:true})};
+name.onclick=()=>{home.hidden?y=0:top0()};                       // the name always goes to the top of the home page
+head.querySelector('nav').onclick=e=>{if(e.target.hash===location.hash)route()}; // already on that page: go to its start again
+}</script>
+</body></html>
