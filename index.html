@@ -383,21 +383,54 @@ body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 Plex,system
   font-size: 17px;
   margin-top: 2px;
 }
-/* the result sits on the right, on the same line as the description. Without room for both, it drops below */
-.home .sum {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+/* the result sits on the right edge: a quiet label level with the title, the outcome level with the description */
+.home .info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
   align-items: baseline;
-  gap: 0 16px;
-  margin-top: 2px;
 }
-.home .sum .line {
-  margin-top: 0;
+/* the title may use the full width, so a long result below never squeezes it */
+.home .info h2 {
+  grid-area: 1 / 1 / 2 / -1;
+}
+.home .info .go {
+  grid-column: 1 / -1;
+  justify-self: start;
 }
 .home .proof {
+  display: contents;
+}
+.home .proof span, .home .proof b {
+  grid-column: 2;
+  text-align: right;
+  font-weight: 400;
+}
+.home .proof span {
+  grid-row: 1;
+  font-size: 15px;
+}
+.home .proof b {
+  grid-row: 2;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
+}
+/* no room beside the description: label and outcome share one line under it */
+@media (max-width: 480px), (min-width: 901px) and (max-width: 1100px) {
+  .home .info {
+    display: block;
+  }
+  .home .proof {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .home .proof b {
+    text-align: left;
+    text-wrap: balance;
+    font-size: 15px;
+  }
 }
 /* mini case studies: smaller, quieter cards under the three covers */
 .home .part {
@@ -684,6 +717,25 @@ body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 Plex,system
 @media(max-width:900px){.home .more{grid-template-columns:minmax(0,1fr);gap:36px}}
 @media(max-width:480px){.home .more .cover{zoom:.5}.home .pair2{gap:16px}.home .more h2{font-size:18px}.home .more .line{font-size:15px}}
 .home .more .cover{height:300px}
+/* every picture stays inside its card: the group is 88% of the width, so 6% is left free on each side.
+   Sizes are percentages, so the space stays even at any window width. */
+.home .more :is(.tm,.rt,.ph){inset:0;margin:auto;height:auto}
+.home .more :is(.tm,.rt){width:min(40%,184px);aspect-ratio:4/5}
+.home .more :is(.tm,.rt):is(.l,.r){width:min(32%,147px);aspect-ratio:1}
+.home .more .rt:is(.l,.r){aspect-ratio:4/5}
+.home .more :is(.tm,.rt).l{transform:translateX(-87.5%)}
+.home .more :is(.tm,.rt).r{transform:translateX(87.5%)}
+.home .more .tm.steps{aspect-ratio:760/983}
+.home .more .rt .way svg{width:75%}
+.home .more .ph{width:min(27%,116px);aspect-ratio:9/19}
+.home .more .ph.l{transform:translateX(-113%)}
+.home .more .ph.r{transform:translateX(113%)}
+.home .more .on .ph:is(.l,.r),.home .more .on.sports .ph:is(.l,.r){transform:none}
+.home .more .on .ph.new{transform:scale(1.04)}
+.home .more .raya{--mm:1.5px}
+.home .more .cup{top:33px}
+.home .more .yr{top:calc(33px + 133*var(--mm) + 12px)}
+@media(min-width:901px) and (max-width:1100px),(max-width:480px){.home .more .raya{--mm:1.35px}.home .more .cup{top:44px}.home .more .yr{top:calc(44px + 133*var(--mm) + 12px)}.home .more :is(.cup,.yr).one{left:calc(50% - 82*var(--mm) - 14px)}.home .more :is(.cup,.yr).two{left:calc(50% + 14px)}}
 </style></head><body>
 
 <!-- Rooted logo, drawn once and reused. Swap these two paths when the original Illustrator file is here. -->
@@ -714,9 +766,12 @@ body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 Plex,system
     </div>
     <div class="win pop"><img src="mappage.webp" alt="Find a Tao Bin page with a map of machines"></div>
   </div>
-  <h2>Website and funnel</h2>
-  <div class="sum"><p class="line">Giving every visitor their own way in</p><p class="proof">About 50,000 visits to the machine map</p></div>
-  <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+  <div class="info">
+    <h2>Website and funnel</h2>
+    <p class="line">Giving every visitor their own way in</p>
+    <p class="proof"><span>Result</span> <b>About 50,000 visits to the machine map</b></p>
+    <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+  </div>
 </a>
 
 <a class="card pay" href="#payment-and-sms" data-page="study-pay">
@@ -726,9 +781,12 @@ body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 Plex,system
       <div class="sms">RM0 TaoBinMalaysia: Oops! Sorry for the failed drink. Please use this code C1••••0A for a replacement drink. <span style="white-space:nowrap">EXP 18/12/25</span></div>
     </div>
   </div>
-  <h2>Payment and SMS</h2>
-  <div class="sum"><p class="line">Keeping the promise after you pay</p><p class="proof">On all 300 machines</p></div>
-  <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+  <div class="info">
+    <h2>Payment and SMS</h2>
+    <p class="line">Keeping the promise after you pay</p>
+    <p class="proof"><span>Result</span> <b>On all 300 machines</b></p>
+    <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+  </div>
 </a>
 
 <a class="card ui" href="#machine-ui" data-page="study-ui">
@@ -737,9 +795,12 @@ body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 Plex,system
     <div class="screen side r"><img src="plum.webp" alt="Asam Plum RM3.50 machine screen"></div>
     <div class="screen"><img src="haunted.webp" alt="Haunted Black Halloween machine screen"><video src="haunted.mp4" muted loop playsinline preload="auto"></video></div>
   </div>
-  <h2>Machine UI campaigns</h2>
-  <div class="sum"><p class="line">Moving stock with a screen</p><p class="proof">One entire surplus cleared</p></div>
-  <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+  <div class="info">
+    <h2>Machine UI campaigns</h2>
+    <p class="line">Moving stock with a screen</p>
+    <p class="proof"><span>Result</span> <b>One entire surplus cleared</b></p>
+    <span class="go"><u>View case study</u> <i class="arw" aria-hidden="true"></i></span>
+  </div>
 </a>
 </div>
 
