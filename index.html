@@ -5,6 +5,16 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>if (matchMedia('(prefers-color-scheme: dark)').matches) document.querySelector('link[rel="apple-touch-icon"]').href = 'icon-180-dark.png';</script>
 <meta name="description" content="Emir Shauqey finds where customers get stuck, then designs the fix. Case studies in product and UI/UX design from Tao Bin Malaysia: website, payment and machine screens.">
+<!-- link preview: what WhatsApp and LinkedIn show when someone shares the address -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emirshauqey.github.io/">
+<meta property="og:title" content="Emir Shauqey, product and UI/UX design">
+<meta property="og:description" content="I find where customers get stuck, then design the fix. Case studies from 300 drinks machines that run without staff.">
+<meta property="og:image" content="https://emirshauqey.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I find where customers get stuck, then design the fix. Below it, three projects: a website, a payment message and a machine screen.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Plex Cond";src:url(plexc.woff2);font-weight:700}
@@ -29,6 +39,7 @@ body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 Plex,system
 }
 /* arrowheads beside links: head only, no line, in the link's own colour */
 .arw{display:inline-block;width:10px;height:10px;background:currentColor;mask:var(--tip-r) center/10px 10px no-repeat}
+.arw.down{mask:var(--tip-d) center/10px 10px no-repeat;margin-right:8px}
 .arw.back{mask:var(--tip-l) center/10px 10px no-repeat;margin-right:8px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -2036,7 +2047,7 @@ addEventListener('DOMContentLoaded',()=>{show();
 
 <section class="wrap" style="margin-top:88px">
   <h2 style="font-size:34px">The same system shipped 10 campaigns in 2026</h2>
-  <p class="text" style="margin-top:12px">Plum, Vanilla, the Tumbler Giveaway and Jasmine are above. Here are four more, plus the next two, which launch in January 2027. Pick a tile to play its banner.</p>
+  <p class="text" style="margin-top:12px">Plum, Vanilla, the Tumbler Giveaway and Jasmine are above. Here are four of the others, plus the next two, which launch in January 2027. Pick a tile to play its banner.</p>
   <div class="vid ban" id="reel" style="margin-top:28px"><video width="1080" height="380" muted playsinline preload="none"></video></div>
   <div class="grid6" id="six"></div>
   <p class="cap" style="margin-top:24px">Most of the still photos were made with Adobe Firefly and post-edited in Photoshop. I also blended short Firefly clips into every banner here except Ovaltine.</p>
@@ -2492,7 +2503,7 @@ addEventListener('DOMContentLoaded',()=>{show();
 <section class="wrap sec">
   <h2>Customer insight</h2>
   <ul class="out">
-    <li><h3>Speed matters most</h3><p>Most customers stay calm when a drink fails. It is just a drink. So the best thing we can do is answer quickly, and a coupon reaches them within minutes, faster than a refund.</p></li>
+    <li><h3>Speed matters most</h3><p>Most customers stay calm when a drink fails. It is just a drink. So the best thing we can do is answer quickly, and a coupon reaches them within minutes.</p></li>
     <li><h3>The right fix depends on how they paid</h3><p>Cards first followed the same coupon route as QR. We moved them to an automatic bank refund, which needs no phone number and no message from the customer. We felt that was a better experience for card users.</p></li>
     <li><h3>A phone number can feel private</h3><p>Some customers see their number as sensitive data. So we ask for it, but never require it.</p></li>
   </ul>
@@ -3144,24 +3155,24 @@ addEventListener('DOMContentLoaded',()=>{show();
 .about .reach{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:22px}
 .about .reach a{padding:10px 0}
 /* The path drawing. Each row sets two numbers: --a = months after January 2018, --n = how many months long.
-   The drawing covers 108 months (2018 to 2026), so everything lands to scale. */
+   The drawing covers 120 months (2018 to 2027), so everything lands to scale. */
 .about .path{align-self:center;padding:8px 0}
 .about .path ol{list-style:none;margin:0;padding:6px 0 18px;border-bottom:1px solid var(--ink);
-  background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/9))}
-.about .path li{margin-left:calc(var(--a)/108*100%);padding-top:14px}
+  background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/10))}
+.about .path li{margin-left:calc(var(--a)/120*100%);padding-top:14px}
 .about .path b{display:block;font:700 19px/1.2 "Plex Cond","Arial Narrow",sans-serif}
 .about .path li span{display:block;color:var(--quiet);font-size:14px;line-height:1.35}
 .about .path b,.about .path li span{padding-left:7px}
 /* the illustration stands just above the year line, centred on 2018 to 2020 (the empty third of the drawing) */
 .about .chart{position:relative}
-.about .chart img{position:absolute;left:16.67%;bottom:10px;width:auto;height:300px;transform:translateX(-50%)}
+.about .chart img{position:absolute;left:15%;bottom:10px;width:auto;height:300px;transform:translateX(-50%)}
 /* bar colours: work is orange, study is blue (both from the case study covers) */
 .about .path i{display:block;height:14px;margin-top:7px;border-radius:3px;
-  width:calc(var(--n)/(108 - var(--a))*100%);background:#FF9A62}
+  width:calc(var(--n)/(120 - var(--a))*100%);background:#FF9A62}
 .about .path .study i{background:#62BEFF}
 /* the current job ends in a point, because it is still going */
 .about .path .now i{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
-.about .years{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));color:var(--quiet);font-size:13px;padding-top:5px}
+.about .years{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));color:var(--quiet);font-size:13px;padding-top:5px}
 /* legend for the bar colours */
 .about .legend{display:flex;gap:22px}
 .about .legend span{display:flex;align-items:center;gap:8px}
@@ -3170,6 +3181,10 @@ addEventListener('DOMContentLoaded',()=>{show();
 /* CV */
 #cv{scroll-margin-top:calc(var(--head) + 32px)}
 .about .cvhead{margin-top:104px;padding-top:22px;border-top:2px solid var(--ink)}
+.about .cvhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 28px}
+.about .cvhead p{margin:0}
+.about .cvhead a{display:inline-block;padding:10px 0}
+.about .cvhead span{margin-left:12px;color:var(--quiet)}
 .about .cvhead h2{font-size:clamp(40px,5vw,62px)}
 .about .cvhead + .sec{margin-top:36px}
 .about .job + .job{margin-top:44px}
@@ -3179,6 +3194,12 @@ addEventListener('DOMContentLoaded',()=>{show();
 .about .out .cap{margin-top:2px}
 .about .out a{display:inline-block;margin-top:6px;padding:6px 0}
 @media(max-width:860px){.about .cvhead{margin-top:72px}}
+.about .years small{font-size:inherit}
+@media(max-width:480px){             /* phones: '18 instead of 2018, so ten years fit */
+  .about .years small{display:none}
+  .about .years span::before{content:"\2019"}
+}
+@media(max-width:374px){.about .chart img{height:270px}}
 </style>
 <div class="cs about" id="about-page" hidden>
 <nav class="wrap top" aria-label="Back"><a href="#projects"><i class="arw back" aria-hidden="true"></i>All projects</a></nav>
@@ -3197,11 +3218,11 @@ addEventListener('DOMContentLoaded',()=>{show();
       <li class="study" style="--a:36;--n:12"><b>UX and web courses</b><span>2021</span><i></i></li>
       <li style="--a:38;--n:22"><b>Freelance designer</b><span>March 2021 to December 2022</span><i></i></li>
       <li style="--a:60;--n:3"><b>Web design and sales, DG1</b><span>January to March 2023</span><i></i></li>
-      <li class="now" style="--a:62;--n:46"><b>Tao Bin Malaysia</b><span>March 2023 to now</span><i></i></li>
+      <li class="now" style="--a:62;--n:47"><b>Tao Bin Malaysia</b><span>March 2023 to now</span><i></i></li>
     </ol>
-    <img src="emir.webp" width="279" height="900" alt="Illustration of Emir in glasses and a dark shirt, sketching in a notebook">
+    <img src="emir.webp" width="279" height="900" alt="Illustration of Emir in glasses, sketching in a notebook">
     </div>
-    <div class="years" aria-hidden="true"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    <div class="years" aria-hidden="true"><span><small>20</small>18</span><span><small>20</small>19</span><span><small>20</small>20</span><span><small>20</small>21</span><span><small>20</small>22</span><span><small>20</small>23</span><span><small>20</small>24</span><span><small>20</small>25</span><span><small>20</small>26</span><span><small>20</small>27</span></div>
     <figcaption class="legend"><span class="k-study">Study</span><span class="k-work">Work</span></figcaption>
   </figure>
 </header>
@@ -3220,7 +3241,7 @@ addEventListener('DOMContentLoaded',()=>{show();
   <div class="text"><p>Working at a start-up taught me to look after the whole problem: the screen, the payment behind it, and the customer when something fails.</p><p>Next I want to bring that to a product design or UI/UX team, with bigger products, other designers to learn from, and time to test ideas with users before they launch.</p></div>
 </section>
 
-<div class="wrap" id="cv"><div class="cvhead"><h2>CV</h2></div></div>
+<div class="wrap" id="cv"><div class="cvhead"><h2>CV</h2><p><a href="Emir-Shauqey-CV.pdf" download><i class="arw down" aria-hidden="true"></i>Download CV</a><span>PDF, one page</span></p></div></div>
 
 <section class="wrap sec">
   <h2>Experience</h2>
